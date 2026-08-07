@@ -11,33 +11,34 @@ import {
 } from "./files";
 import { mdxComponents, mdxOptions } from "./mdx";
 
-export type BlogPostFrontmatter = {
+export type NewsPostFrontmatter = {
   title: string;
   description?: string;
   date: string;
   excerpt?: string;
+  category?: string;
 } & Record<string, unknown>;
 
-export interface BlogPost extends BlogPostFrontmatter {
+export interface NewsPost extends NewsPostFrontmatter {
   slug: string;
 }
 
-export interface BlogPostPage extends BlogPost {
+export interface NewsPostPage extends NewsPost {
   content: React.JSX.Element;
 }
 
-function blogDir(locale: string): string {
-  return path.join(contentRoot, locale, "blog");
+function newsDir(locale: string): string {
+  return path.join(contentRoot, locale, "news");
 }
 
-export async function getBlogPosts(locale: string): Promise<BlogPost[]> {
-  const dir = blogDir(locale);
+export async function getNewsPosts(locale: string): Promise<NewsPost[]> {
+  const dir = newsDir(locale);
   const files = await listMdxFiles(dir);
 
   const posts = await Promise.all(
     files.map(async (filePath) => {
       const source = await readMdxFile(filePath);
-      const { frontmatter } = await evaluate<BlogPostFrontmatter>({
+      const { frontmatter } = await evaluate<NewsPostFrontmatter>({
         source,
         options: { parseFrontmatter: true },
       });
@@ -47,6 +48,7 @@ export async function getBlogPosts(locale: string): Promise<BlogPost[]> {
         description: frontmatter.description,
         date: frontmatter.date,
         excerpt: frontmatter.excerpt,
+        category: frontmatter.category,
       };
     }),
   );
@@ -54,17 +56,17 @@ export async function getBlogPosts(locale: string): Promise<BlogPost[]> {
   return posts.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function getBlogPost(locale: string, slug: string): Promise<BlogPostPage | null> {
-  let filePath = path.join(blogDir(locale), `${slug}.mdx`);
+export async function getNewsPost(locale: string, slug: string): Promise<NewsPostPage | null> {
+  let filePath = path.join(newsDir(locale), `${slug}.mdx`);
   if (!(await fileExists(filePath))) {
-    filePath = path.join(blogDir(defaultContentLocale), `${slug}.mdx`);
+    filePath = path.join(newsDir(defaultContentLocale), `${slug}.mdx`);
   }
   if (!(await fileExists(filePath))) {
     return null;
   }
   const source = await readMdxFile(filePath);
 
-  const { frontmatter, content } = await evaluate<BlogPostFrontmatter>({
+  const { frontmatter, content } = await evaluate<NewsPostFrontmatter>({
     source,
     components: mdxComponents,
     options: mdxOptions,
@@ -76,6 +78,7 @@ export async function getBlogPost(locale: string, slug: string): Promise<BlogPos
     description: frontmatter.description,
     date: frontmatter.date,
     excerpt: frontmatter.excerpt,
+    category: frontmatter.category,
     content,
   };
 }

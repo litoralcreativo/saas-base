@@ -31,7 +31,7 @@
     "home": "Home",
     "features": "Features",
     "pricing": "Pricing",
-    "blog": "Blog",
+    "news": "News",
     "docs": "Docs",
     "dashboard": "Dashboard",
     "login": "Sign in",
@@ -64,9 +64,9 @@
         "title": "AI",
         "description": "Streaming chat and generation helpers powered by the Vercel AI SDK."
       },
-      "blog": {
-        "title": "Blog",
-        "description": "MDX-powered content with zero CMS cost."
+      "news": {
+        "title": "News",
+        "description": "Product announcements and updates in MDX with zero CMS cost."
       },
       "docs": {
         "title": "Documentation",
@@ -131,10 +131,10 @@
   "docs": {
     "title": "Documentation"
   },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Product updates, guides and news.",
-    "back": "Back to blog"
+  "news": {
+    "title": "News",
+    "subtitle": "Product updates, releases and announcements.",
+    "back": "Back to news"
   },
   "auth": {
     "loginTitle": "Sign in to your account",

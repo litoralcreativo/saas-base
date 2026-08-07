@@ -9,7 +9,7 @@ export async function SiteFooter() {
   const productLinks = [
     { label: navigation("features"), href: "/#features" },
     { label: navigation("pricing"), href: "/pricing" },
-    isFeatureEnabled("blog") && { label: navigation("blog"), href: "/blog" },
+    isFeatureEnabled("news") && { label: navigation("news"), href: "/news" },
     isFeatureEnabled("docs") && { label: navigation("docs"), href: "/docs" },
   ].filter(Boolean) as Array<{ label: string; href: string }>;
 

@@ -89,20 +89,21 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - The UI-message stream response body is SSE `data:` lines — assert on `data: [DONE]` + `text-delta` parts when testing, not raw text.
 - Verified end-to-end with a local mock OpenAI-compatible server (`createOpenAICompatible` → `/chat/completions` SSE): text deltas streamed and finished with `finishReason: "stop"`; a mock 500 produced an error stream. Runtime: `/dashboard/chat` anon → redirects to login; `POST /api/chat` anon → 307. `pnpm typecheck` / `lint` / `build` all green.
 
-## Phase 8 — Content foundation (Blog + Docs) 🔨
+## Phase 8 — Content foundation (News + Docs) 🔨
 
-- `apps/web/src/config/features.ts`: central feature flags (`blog`, `docs`, `notifications`) + `isFeatureEnabled()` + `requireFeature()` (server-side `notFound()` for whole-route gating). Gating is **visibility-only + route 404**, not security.
+- **Decision**: the "blog" module was renamed to **"news"** (product updates/announcements) per user preference — a neutral term that fits more SaaS products than the editorial "blog". Full rename: routes `/news`, flag `news`, `apps/web/content/<locale>/news/`, helper `news.ts`, i18n namespaces `news` + `navigation.news` + `home.features.news` (ES label "Novedades"). Sample content rewritten as short announcements (`announcing-ai-chat`, `pricing-update`, `v0.1-available`) with optional `category` frontmatter shown as a badge on cards/detail.
+- `apps/web/src/config/features.ts`: central feature flags (`news`, `docs`, `notifications`) + `isFeatureEnabled()` + `requireFeature()` (server-side `notFound()` for whole-route gating). Gating is **visibility-only + route 404**, not security.
 - Routes gate at render time (`requireFeature` in layouts/pages) **and** in `generateStaticParams` (empty array when disabled → no routes built, `dynamicParams = false` → 404).
-- Verified gating: with `docs: false` → `/docs`, `/es/docs`, `/docs/...` → 404 and home/nav links hidden; with `blog: true` → 200 + links present.
-- Content lives in-repo at `apps/web/content/<locale>/{blog,docs}/` (MDX). Helpers in `apps/web/src/lib/content/`:
+- Verified gating: with `docs: false` → `/docs`, `/es/docs`, `/docs/...` → 404 and home/nav links hidden; with `news: true` → 200 + links present.
+- Content lives in-repo at `apps/web/content/<locale>/{news,docs}/` (MDX). Helpers in `apps/web/src/lib/content/`:
   - `files.ts` — filesystem helpers, `contentRoot` from `process.cwd()`, per-file **EN fallback** (`defaultContentLocale`), `resolveLocale()`.
   - `mdx.tsx` — shared `mdxComponents` (internal links via `Link`, external open in new tab), `mdxOptions` (GFM), `MdxContent` (`MDXRemote` RSC).
   - `docs.tsx` — frontmatter (`title`, `description`, `group`, `order`), `getDocs()`, `getDocsGroups()` (grouped sidebar), `getDoc()` (renders via `evaluate`).
-  - `blog.ts` — frontmatter (`title`, `date`, `excerpt`), `getBlogPosts()` (date desc), `getBlogPost()`.
+  - `news.ts` — frontmatter (`title`, `date`, `excerpt`, optional `category`), `getNewsPosts()` (date desc), `getNewsPost()`.
 - Routes (public, `dynamicParams = false`, `generateStaticParams`):
   - `/[locale]/docs` → redirects to first doc; `/[locale]/docs/[...slug]` with grouped `DocsSidebar` (sticky desktop, `Sheet` on mobile), breadcrumb, prev/next pagination.
-  - `/[locale]/blog` (cards with date) and `/[locale]/blog/[slug]`.
-- `docs` + `blog` i18n namespaces added to `en.json`/`es.json`; `navigation.docs`; `home.features.docs`.
+  - `/[locale]/news` (cards with date + category badge) and `/[locale]/news/[slug]`.
+- `docs` + `news` i18n namespaces added to `en.json`/`es.json`; `navigation.docs`/`navigation.news`; `home.features.docs`/`home.features.news`.
 - Navigation gating: `site-header.tsx`, `site-footer.tsx` hide links when flag off; home features grid filters by flag.
 - Stack: `next-mdx-remote-client@^2.1.0` (2.1.11), `remark-gfm@^4.0.0`, `@tailwindcss/typography@^0.5.0` (dev), `@types/mdx`, `server-only`.
 - **Gotchas (MDX / Tailwind v4 / next-intl)**:
@@ -111,7 +112,8 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - `getFrontmatter` / `evaluate` generic constraint is `Record<string, unknown>` — frontmatter types must be `type X = {...} & Record<string, unknown>` (a plain `interface` fails the constraint).
   - `next-intl` v4 `redirect` (and `Link` hrefs) are **objects** `{ href, locale, forcePrefix? }`, not bare strings; `redirect()` returns `never` but add an explicit `return` after it so TS narrows optional access.
   - `mdx/types` requires `@types/mdx` as a devDependency of `apps/web`.
-- Verified: `pnpm typecheck` / `lint` green.
+  - **Dots in slugs break unprefixed (default-locale) URLs**: with `localePrefix: "as-needed"`, a static segment containing a dot (e.g. `v0.1-available`) 404s on `/news/v0.1-available` while `/en/news/v0.1-available` works — the internal locale rewrite mishandles dotted segments. Avoid dots in slugs (`v0-1-available`).
+- Verified: `pnpm typecheck` / `lint` green; `pnpm build` + runtime smoke: `/news`, `/es/news`, `/news/[slug]` → 200; `/blog` (old path) → 404; ES nav shows "Novedades"; home links to `/news`.
 
 ## Next
 

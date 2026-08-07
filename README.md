@@ -2,7 +2,7 @@
 
 A production-ready, reusable **SaaS template** monorepo. Clone it, rename it, ship a new product.
 
-Includes auth, subscriptions/billing, email, AI, blogging, notifications, organizations, i18n, dashboard and a scaffolding CLI — each as an isolated workspace package so you only wire in what you need.
+Includes auth, subscriptions/billing, email, AI, news, documentation, notifications, organizations, i18n, dashboard and a scaffolding CLI — each as an isolated workspace package so you only wire in what you need.
 
 ## Stack
 
@@ -17,7 +17,7 @@ Includes auth, subscriptions/billing, email, AI, blogging, notifications, organi
 | Billing   | Stripe (subscriptions, customer portal, webhooks)              |
 | Email     | react-email + Resend (welcome, verification, reset, invoice)   |
 | AI        | Vercel AI SDK 7 (provider-agnostic `@saas/ai`, streaming chat) |
-| Content   | In-repo MDX blog + optional public docs (EN/ES, feature flags) |
+| Content   | In-repo MDX news + optional public docs (EN/ES, feature flags) |
 | Deploy    | Vercel                                                         |
 
 ## Repository structure
@@ -37,8 +37,8 @@ packages/
   eslint-config/        shared ESLint flat config
   prettier-config/      shared Prettier config
   tsconfig/             shared TypeScript configs
-  web/content/          in-repo MDX content (blog + docs, localized)
-  web/src/config/       feature flags (blog, docs, notifications)
+  web/content/          in-repo MDX content (news + docs, localized)
+  web/src/config/       feature flags (news, docs, notifications)
 scripts/
   scaffold/             CLI to clone & rename the template (planned)
 .github/workflows/      CI (lint, typecheck, build)
@@ -72,9 +72,9 @@ See [`apps/web/.env.example`](apps/web/.env.example) for the full list and comme
 - `RESEND_API_KEY` / `EMAIL_FROM` — Resend (only needed when actually sending emails at runtime)
 - `AI_PROVIDER` (`openai` \| `openai-compatible` \| `anthropic`), `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` — AI provider (only needed for the chat at runtime)
 
-## Content (blog & docs)
+## Content (news & docs)
 
-Markdown/MDX lives in `apps/web/content/<locale>/{blog,docs}` (English is the fallback locale). Each module is toggled from `apps/web/src/config/features.ts` — disabling one hides its nav links and returns 404, without affecting the rest of the app. Add a `.mdx` file with frontmatter (`title`, `date`/`group`, `order`) and the routes pick it up.
+Markdown/MDX lives in `apps/web/content/<locale>/{news,docs}` (English is the fallback locale). Each module is toggled from `apps/web/src/config/features.ts` — disabling one hides its nav links and returns 404, without affecting the rest of the app. Add a `.mdx` file with frontmatter (`title`, `date`/`group`, `order`) and the routes pick it up.
 
 ## Scripts (root)
 

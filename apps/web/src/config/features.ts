@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 export const features = {
-  blog: true,
+  news: true,
   docs: true,
   notifications: false,
 } as const;

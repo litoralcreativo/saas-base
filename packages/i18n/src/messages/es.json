@@ -31,7 +31,7 @@
     "home": "Inicio",
     "features": "Funciones",
     "pricing": "Precios",
-    "blog": "Blog",
+    "news": "Novedades",
     "docs": "Docs",
     "dashboard": "Panel",
     "login": "Iniciar sesión",
@@ -64,9 +64,9 @@
         "title": "IA",
         "description": "Chat con streaming y helpers de generación con Vercel AI SDK."
       },
-      "blog": {
-        "title": "Blog",
-        "description": "Contenido en MDX con cero costo de CMS."
+      "news": {
+        "title": "Novedades",
+        "description": "Anuncios y novedades del producto en MDX con cero costo de CMS."
       },
       "docs": {
         "title": "Documentación",
@@ -131,10 +131,10 @@
   "docs": {
     "title": "Documentación"
   },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Novedades del producto, guías y noticias.",
-    "back": "Volver al blog"
+  "news": {
+    "title": "Novedades",
+    "subtitle": "Actualizaciones del producto, lanzamientos y anuncios.",
+    "back": "Volver a novedades"
   },
   "auth": {
     "loginTitle": "Inicia sesión en tu cuenta",

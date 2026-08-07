@@ -11,7 +11,7 @@ export async function SiteHeader() {
   const links = [
     { href: "/#features", label: t("features") },
     { href: "/pricing", label: t("pricing") },
-    isFeatureEnabled("blog") && { href: "/blog", label: t("blog") },
+    isFeatureEnabled("news") && { href: "/news", label: t("news") },
     isFeatureEnabled("docs") && { href: "/docs", label: t("docs") },
   ].filter(Boolean) as Array<{ href: string; label: string }>;
 

@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "clean": "turbo clean && rimraf node_modules",
     "scaffold": "node scripts/scaffold/index.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postinstall": "pnpm --filter @saas/db run db:generate"
   },
   "devDependencies": {
     "@saas/eslint-config": "workspace:*",

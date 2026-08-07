@@ -4,7 +4,7 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
 
 ## Phase 1 — Monorepo scaffold ✅
 
-- Initialized git repo at `D:\DOCUMENTOS\WEB_PROJECTS\saas-base` (git identity: `Litoral Creatives <litoralcreatives@gmail.com>`).
+- Initialized git repo and configured local git identity.
 - pnpm workspace: `apps/*`, `packages/*`; root `pnpm-workspace.yaml`.
 - Turborepo config (`turbo.json`) with `build`, `lint`, `typecheck`, `dev`, `clean` tasks.
 - Shared configs as packages: `@saas/eslint-config` (flat), `@saas/prettier-config`, `@saas/tsconfig`.

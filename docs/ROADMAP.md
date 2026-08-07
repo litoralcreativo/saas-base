@@ -12,8 +12,8 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 | 4   | **Auth** — Better Auth (email+password, 2FA, OAuth, orgs client), middleware guards, login/signup pages, protected dashboard                                                     | ✅      |
 | 5   | **Billing** — Stripe subscriptions: plans, checkout, customer portal, webhooks, pricing page, billing tab in dashboard                                                           | ✅      |
 | 6   | **Email** — `@saas/email` with react-email + Resend (welcome, verification, reset password, invoice templates) + sending helper                                                  | ✅      |
-| 7   | **AI** — `@saas/ai` with Vercel AI SDK (provider-agnostic helper + streaming chat example)                                                                                       | ⏳ next |
-| 8   | **Blog** — MDX posts in-repo, blog index + post pages, localized                                                                                                                 | ⏳      |
+| 7   | **AI** — `@saas/ai` with Vercel AI SDK (provider-agnostic helper + streaming chat example)                                                                                       | ✅      |
+| 8   | **Blog** — MDX posts in-repo, blog index + post pages, localized                                                                                                                 | ⏳ next |
 | 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | ⏳      |
 | 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ⏳      |
 | 11  | **Dashboard & product features** — usage limits by plan, onboarding, settings pages                                                                                              | ⏳      |
@@ -22,4 +22,4 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 
 ## Current focus
 
-**Phase 7 — AI.** Build `packages/ai` with the Vercel AI SDK: a provider-agnostic helper plus a streaming chat example page in the web app.
+**Phase 8 — Blog.** MDX posts stored in-repo, a localized blog index and post pages, styled with `@saas/ui`.

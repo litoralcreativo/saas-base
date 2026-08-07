@@ -112,6 +112,17 @@
     "title": "Dashboard",
     "welcome": "Welcome back, {name}!"
   },
+  "chat": {
+    "title": "AI Chat",
+    "subtitle": "Streaming chat powered by the Vercel AI SDK.",
+    "placeholder": "Type a message...",
+    "send": "Send",
+    "stop": "Stop",
+    "empty": "Send a message to get started.",
+    "you": "You",
+    "assistant": "AI",
+    "error": "Something went wrong. Please try again."
+  },
   "auth": {
     "loginTitle": "Sign in to your account",
     "signupTitle": "Create your account",

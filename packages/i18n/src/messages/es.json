@@ -112,6 +112,17 @@
     "title": "Panel",
     "welcome": "¡Hola de nuevo, {name}!"
   },
+  "chat": {
+    "title": "Chat IA",
+    "subtitle": "Chat con streaming impulsado por Vercel AI SDK.",
+    "placeholder": "Escribe un mensaje...",
+    "send": "Enviar",
+    "stop": "Detener",
+    "empty": "Envía un mensaje para comenzar.",
+    "you": "Tú",
+    "assistant": "IA",
+    "error": "Algo salió mal. Inténtalo de nuevo."
+  },
   "auth": {
     "loginTitle": "Inicia sesión en tu cuenta",
     "signupTitle": "Crea tu cuenta",

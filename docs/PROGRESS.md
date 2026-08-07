@@ -75,6 +75,20 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - `.next/types` can go stale after deleting a route — `pnpm typecheck` fails with TS2307 until `.next` is removed.
 - Verified: temp route `/api/test-emails` rendered all 4 templates (≈3.5 kB each) → 200; route removed after validation. `pnpm typecheck` / `lint` / `build` all green.
 
+## Phase 7 — AI ✅
+
+- `@saas/ai`: Vercel AI SDK 7 (`ai` 7.0.56, `@ai-sdk/react` 4.0.59) + providers `@ai-sdk/openai` 4, `@ai-sdk/anthropic` 4, `@ai-sdk/openai-compatible` 3.
+- `getModel()` provider-agnostic helper (`packages/ai/src/model.ts`): switches on `AI_PROVIDER` (`openai` | `openai-compatible` | `anthropic`), reads `AI_API_KEY`, `AI_MODEL` (default `gpt-4o-mini`), `AI_BASE_URL`.
+- `streamChat()` (`packages/ai/src/server.ts`): wraps `streamText` + `convertToModelMessages` and returns a UI-message-stream `Response` (`createUIMessageStreamResponse` + `toUIMessageStream`).
+- Web app: `POST /api/chat` route (auth-guarded with `requireUser`, `runtime = "nodejs"`, `maxDuration = 30`), chat page at `/dashboard/chat` with client `Chat` component (`useChat` from `@ai-sdk/react`, `DefaultChatTransport`, streaming text with Enter-to-send, stop button, error handling). `chat` namespace added to `en.json`/`es.json`.
+- **Gotchas (AI SDK 7)**:
+  - `streamText` uses **`instructions`** (the `system` param was renamed); `convertToModelMessages(messages)` is **async** (`await` it).
+  - Client reads `message.parts` (not `message.content`); `useChat` renders parts of type `text`.
+  - `@ai-sdk/openai`'s default model targets the **Responses API** — `compatibility: "compatible"` still returns a Responses stream. For OpenAI-compatible endpoints (Ollama, LM Studio, Groq, etc.) you must use **`@ai-sdk/openai-compatible`** (`createOpenAICompatible`); its `baseURL` is required.
+  - `@ai-sdk/react` peer requires React **~19.1.2**: bumped web React to `19.1.2` and added `pnpm-workspace.yaml` `overrides` (react/react-dom `19.1.2`) to collapse the duplicated `next` installs that pnpm had created per peer-React version (caused `NextRequest` type mismatches in `middleware.ts`).
+  - The UI-message stream response body is SSE `data:` lines — assert on `data: [DONE]` + `text-delta` parts when testing, not raw text.
+- Verified end-to-end with a local mock OpenAI-compatible server (`createOpenAICompatible` → `/chat/completions` SSE): text deltas streamed and finished with `finishReason: "stop"`; a mock 500 produced an error stream. Runtime: `/dashboard/chat` anon → redirects to login; `POST /api/chat` anon → 307. `pnpm typecheck` / `lint` / `build` all green.
+
 ## Next
 
-Phase 7 — AI (`@saas/ai` with Vercel AI SDK, streaming chat example).
+Phase 8 — Blog (MDX posts, localized index + post pages).

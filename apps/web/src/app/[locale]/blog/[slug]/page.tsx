@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@saas/i18n/navigation";
+import { Button } from "@saas/ui/button";
+import { requireFeature } from "@/config/features";
+import { isFeatureEnabled } from "@/config/features";
+import { getBlogPost, getBlogPosts } from "@/lib/content/blog";
+
+type Props = {
+  params: Promise<{ locale: string; slug: string }>;
+};
+
+export const dynamicParams = false;
+
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const { locale } = params;
+  if (!isFeatureEnabled("blog")) return [];
+  const posts = await getBlogPosts(locale);
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = await getBlogPost(locale, slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt ?? post.description,
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  requireFeature("blog");
+  const t = await getTranslations("blog");
+
+  const post = await getBlogPost(locale, slug);
+  if (!post) {
+    notFound();
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+      <Button asChild variant="ghost" className="-ml-3 mb-8">
+        <Link href="/blog">← {t("back")}</Link>
+      </Button>
+
+      <article>
+        <header className="mb-8">
+          <p className="text-muted-foreground text-sm">
+            {new Date(post.date).toLocaleDateString(locale, {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
+        </header>
+
+        <div className="prose prose-neutral dark:prose-invert max-w-none">{post.content}</div>
+      </article>
+    </div>
+  );
+}

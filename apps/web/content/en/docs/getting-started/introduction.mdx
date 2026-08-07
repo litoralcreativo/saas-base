@@ -1,0 +1,33 @@
+---
+title: Introduction
+description: What SaaS Base is and the problems it solves out of the box.
+group: Getting Started
+order: 1
+---
+
+# Introduction
+
+SaaS Base is a production-ready starter kit for building SaaS applications. It
+combines the plumbing you need in every project so you can focus on your
+product instead of re-wiring auth, billing, email and AI.
+
+## What you get
+
+- Authentication with email, social login and magic links via Better Auth
+- Subscriptions and customer portal powered by Stripe
+- Transactional email templates delivered through Resend
+- Streaming AI chat via the Vercel AI SDK
+- Internationalization for English and Spanish out of the box
+
+## How it's organized
+
+The repo is a pnpm workspace with separate packages:
+
+- `apps/web` — the Next.js application
+- `packages/db` — Prisma schema and database access
+- `packages/auth` — Better Auth server configuration
+- `packages/email` — email templates and send helpers
+- `packages/ai` — model factory and streaming helpers
+
+Every feature is a package, so you can swap implementations without touching
+the application code.

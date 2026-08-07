@@ -1,0 +1,24 @@
+---
+title: Facturación
+description: Suscripciones, planes de precios y webhooks de Stripe.
+group: Funcionalidades
+order: 2
+---
+
+# Facturación
+
+La facturación funciona con Stripe a través del paquete `@saas/billing`.
+
+## Cómo funciona
+
+1. El usuario elige un plan en la página de precios.
+2. Se crea una sesión de checkout de Stripe y se redirige al usuario.
+3. Stripe envía eventos de webhook (por ejemplo `invoice.paid`) a la app.
+4. El manejador de webhooks actualiza la suscripción del usuario en la base de
+   datos.
+
+## Configurar webhooks
+
+Apunta tu endpoint de webhook de Stripe a `/api/webhooks/stripe`. Verifica que
+el secreto del endpoint esté configurado en tu entorno, de lo contrario los
+eventos serán rechazados.

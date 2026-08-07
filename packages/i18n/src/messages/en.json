@@ -32,6 +32,7 @@
     "features": "Features",
     "pricing": "Pricing",
     "blog": "Blog",
+    "docs": "Docs",
     "dashboard": "Dashboard",
     "login": "Sign in",
     "signup": "Get started",
@@ -66,6 +67,10 @@
       "blog": {
         "title": "Blog",
         "description": "MDX-powered content with zero CMS cost."
+      },
+      "docs": {
+        "title": "Documentation",
+        "description": "Public docs with grouped MDX pages and a sidebar."
       },
       "i18n": {
         "title": "Internationalization",
@@ -122,6 +127,14 @@
     "you": "You",
     "assistant": "AI",
     "error": "Something went wrong. Please try again."
+  },
+  "docs": {
+    "title": "Documentation"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Product updates, guides and news.",
+    "back": "Back to blog"
   },
   "auth": {
     "loginTitle": "Sign in to your account",

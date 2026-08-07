@@ -1,18 +1,22 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@saas/i18n/navigation";
+import { isFeatureEnabled } from "@/config/features";
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   const navigation = await getTranslations("navigation");
 
+  const productLinks = [
+    { label: navigation("features"), href: "/#features" },
+    { label: navigation("pricing"), href: "/pricing" },
+    isFeatureEnabled("blog") && { label: navigation("blog"), href: "/blog" },
+    isFeatureEnabled("docs") && { label: navigation("docs"), href: "/docs" },
+  ].filter(Boolean) as Array<{ label: string; href: string }>;
+
   const groups = [
     {
       title: t("product"),
-      links: [
-        { label: navigation("features"), href: "/#features" },
-        { label: navigation("pricing"), href: "/pricing" },
-        { label: navigation("blog"), href: "/blog" },
-      ],
+      links: productLinks,
     },
     {
       title: t("legal"),

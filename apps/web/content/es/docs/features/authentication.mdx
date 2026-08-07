@@ -1,0 +1,29 @@
+---
+title: Autenticación
+description: Cómo funcionan el registro, el inicio de sesión y las sesiones.
+group: Funcionalidades
+order: 1
+---
+
+# Autenticación
+
+La autenticación la maneja Better Auth en el paquete `@saas/auth`.
+
+## Helpers de sesión
+
+Los componentes del servidor llaman a `requireUser()` para proteger una ruta.
+Devuelve el usuario autenticado o redirige a la página de inicio de sesión:
+
+```tsx
+import { requireUser } from "@saas/auth/server";
+
+export default async function DashboardPage() {
+  const user = await requireUser();
+  return <p>Hola {user.name}</p>;
+}
+```
+
+## Helpers de cliente
+
+Los formularios de registro e inicio de sesión están construidos con el cliente
+de React de Better Auth y viven en `apps/web/src/components/auth`.

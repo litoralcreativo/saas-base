@@ -1,0 +1,22 @@
+---
+title: Billing
+description: Subscriptions, pricing tiers and Stripe webhooks.
+group: Features
+order: 2
+---
+
+# Billing
+
+Billing runs on Stripe through the `@saas/billing` package.
+
+## How it works
+
+1. The user picks a plan on the pricing page.
+2. A Stripe checkout session is created and the user is redirected.
+3. Stripe sends webhook events (for example `invoice.paid`) to the app.
+4. The webhook handler updates the user's subscription in the database.
+
+## Configuring webhooks
+
+Point your Stripe webhook endpoint at `/api/webhooks/stripe`. Verify that the
+endpoint secret is set in your environment, otherwise events will be rejected.

@@ -1,5 +1,7 @@
 @import "@saas/ui/styles.css";
 
+@plugin "@tailwindcss/typography";
+
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;

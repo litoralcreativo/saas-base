@@ -1,0 +1,48 @@
+---
+title: Instalación
+description: Instala dependencias, configura variables de entorno y ejecuta la app.
+group: Primeros pasos
+order: 2
+---
+
+# Instalación
+
+## Requisitos
+
+- Node.js 22+
+- pnpm 10+
+- Una base de datos PostgreSQL (o Docker para desarrollo local)
+
+## Pasos
+
+Instala las dependencias desde la raíz del repositorio:
+
+```bash
+pnpm install
+```
+
+Copia el ejemplo de entorno y completa los valores:
+
+```bash
+cp .env.example .env
+```
+
+Genera el cliente de Prisma y ejecuta las migraciones:
+
+```bash
+pnpm --filter @saas/db migrate
+```
+
+Inicia el servidor de desarrollo:
+
+```bash
+pnpm dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000) y deberías ver la página de
+aterrizaje.
+
+## Variables de entorno
+
+Las variables más importantes están documentadas en `.env.example`. Nunca
+confirmes secretos reales — usa un administrador de secretos en producción.

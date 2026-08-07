@@ -1,12 +1,13 @@
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
-import { Bot, CreditCard, Globe, Mail, ShieldCheck, PenSquare } from "lucide-react";
+import { BookOpen, Bot, CreditCard, Globe, Mail, PenSquare, ShieldCheck } from "lucide-react";
 import { Link } from "@saas/i18n/navigation";
 import { Badge } from "@saas/ui/badge";
 import { Button } from "@saas/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@saas/ui/card";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { isFeatureEnabled } from "@/config/features";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -18,15 +19,23 @@ const featureIcons = {
   email: Mail,
   ai: Bot,
   blog: PenSquare,
+  docs: BookOpen,
   i18n: Globe,
 };
+
+const featureKeys = ["auth", "billing", "email", "ai", "blog", "docs", "i18n"] as const;
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   const t = await getTranslations("home");
-  const homeFeatures = Object.keys(featureIcons) as Array<keyof typeof featureIcons>;
+  const homeFeatures = featureKeys.filter((feature) => {
+    if (feature === "blog" || feature === "docs") {
+      return isFeatureEnabled(feature);
+    }
+    return true;
+  });
 
   return (
     <div className="flex min-h-dvh flex-col">

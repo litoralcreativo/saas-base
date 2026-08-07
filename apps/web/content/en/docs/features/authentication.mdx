@@ -1,0 +1,29 @@
+---
+title: Authentication
+description: How sign-up, sign-in and session handling work.
+group: Features
+order: 1
+---
+
+# Authentication
+
+Authentication is handled by Better Auth in the `@saas/auth` package.
+
+## Session helpers
+
+Server components call `requireUser()` to protect a route. It returns the
+signed-in user or throws a redirect to the login page:
+
+```tsx
+import { requireUser } from "@saas/auth/server";
+
+export default async function DashboardPage() {
+  const user = await requireUser();
+  return <p>Hello {user.name}</p>;
+}
+```
+
+## Client helpers
+
+The sign-in and sign-up forms are built with Better Auth's React client and
+live in `apps/web/src/components/auth`.

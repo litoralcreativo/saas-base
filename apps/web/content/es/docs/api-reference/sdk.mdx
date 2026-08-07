@@ -1,0 +1,42 @@
+---
+title: Referencia del SDK
+description: Uso programático de los paquetes principales.
+group: Referencia de API
+order: 1
+---
+
+# Referencia del SDK
+
+Esta página documenta la pequeña superficie de API pública del template.
+
+## `@saas/email`
+
+```ts
+import { sendEmail } from "@saas/email";
+
+await sendEmail({
+  to: "usuario@example.com",
+  subject: "Bienvenido",
+  template: "welcome",
+  props: { name: "Ada" },
+});
+```
+
+## `@saas/ai`
+
+```ts
+import { streamChat } from "@saas/ai";
+
+const stream = await streamChat({
+  messages,
+  model: "openai:gpt-4o-mini",
+});
+```
+
+## `@saas/db`
+
+```ts
+import { prisma } from "@saas/db";
+
+const users = await prisma.user.findMany();
+```

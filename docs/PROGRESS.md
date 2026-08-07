@@ -89,6 +89,30 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - The UI-message stream response body is SSE `data:` lines — assert on `data: [DONE]` + `text-delta` parts when testing, not raw text.
 - Verified end-to-end with a local mock OpenAI-compatible server (`createOpenAICompatible` → `/chat/completions` SSE): text deltas streamed and finished with `finishReason: "stop"`; a mock 500 produced an error stream. Runtime: `/dashboard/chat` anon → redirects to login; `POST /api/chat` anon → 307. `pnpm typecheck` / `lint` / `build` all green.
 
+## Phase 8 — Content foundation (Blog + Docs) 🔨
+
+- `apps/web/src/config/features.ts`: central feature flags (`blog`, `docs`, `notifications`) + `isFeatureEnabled()` + `requireFeature()` (server-side `notFound()` for whole-route gating). Gating is **visibility-only + route 404**, not security.
+- Routes gate at render time (`requireFeature` in layouts/pages) **and** in `generateStaticParams` (empty array when disabled → no routes built, `dynamicParams = false` → 404).
+- Verified gating: with `docs: false` → `/docs`, `/es/docs`, `/docs/...` → 404 and home/nav links hidden; with `blog: true` → 200 + links present.
+- Content lives in-repo at `apps/web/content/<locale>/{blog,docs}/` (MDX). Helpers in `apps/web/src/lib/content/`:
+  - `files.ts` — filesystem helpers, `contentRoot` from `process.cwd()`, per-file **EN fallback** (`defaultContentLocale`), `resolveLocale()`.
+  - `mdx.tsx` — shared `mdxComponents` (internal links via `Link`, external open in new tab), `mdxOptions` (GFM), `MdxContent` (`MDXRemote` RSC).
+  - `docs.tsx` — frontmatter (`title`, `description`, `group`, `order`), `getDocs()`, `getDocsGroups()` (grouped sidebar), `getDoc()` (renders via `evaluate`).
+  - `blog.ts` — frontmatter (`title`, `date`, `excerpt`), `getBlogPosts()` (date desc), `getBlogPost()`.
+- Routes (public, `dynamicParams = false`, `generateStaticParams`):
+  - `/[locale]/docs` → redirects to first doc; `/[locale]/docs/[...slug]` with grouped `DocsSidebar` (sticky desktop, `Sheet` on mobile), breadcrumb, prev/next pagination.
+  - `/[locale]/blog` (cards with date) and `/[locale]/blog/[slug]`.
+- `docs` + `blog` i18n namespaces added to `en.json`/`es.json`; `navigation.docs`; `home.features.docs`.
+- Navigation gating: `site-header.tsx`, `site-footer.tsx` hide links when flag off; home features grid filters by flag.
+- Stack: `next-mdx-remote-client@^2.1.0` (2.1.11), `remark-gfm@^4.0.0`, `@tailwindcss/typography@^0.5.0` (dev), `@types/mdx`, `server-only`.
+- **Gotchas (MDX / Tailwind v4 / next-intl)**:
+  - Tailwind v4 is CSS-first: `@plugin "@tailwindcss/typography";` must be added to `globals.css` (after the `@saas/ui/styles.css` import) for `prose` to work — no `tailwind.config` entry.
+  - Turbopack only accepts remark/rehype plugins with **serializable options** — shiki-style non-serializable options are rejected; code blocks use plain `prose` styling.
+  - `getFrontmatter` / `evaluate` generic constraint is `Record<string, unknown>` — frontmatter types must be `type X = {...} & Record<string, unknown>` (a plain `interface` fails the constraint).
+  - `next-intl` v4 `redirect` (and `Link` hrefs) are **objects** `{ href, locale, forcePrefix? }`, not bare strings; `redirect()` returns `never` but add an explicit `return` after it so TS narrows optional access.
+  - `mdx/types` requires `@types/mdx` as a devDependency of `apps/web`.
+- Verified: `pnpm typecheck` / `lint` green.
+
 ## Next
 
-Phase 8 — Blog (MDX posts, localized index + post pages).
+Phase 9 — Notifications.

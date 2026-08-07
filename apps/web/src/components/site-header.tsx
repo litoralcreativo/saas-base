@@ -3,6 +3,7 @@ import { Link } from "@saas/i18n/navigation";
 import { Button } from "@saas/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { isFeatureEnabled } from "@/config/features";
 
 export async function SiteHeader() {
   const t = await getTranslations("navigation");
@@ -10,8 +11,9 @@ export async function SiteHeader() {
   const links = [
     { href: "/#features", label: t("features") },
     { href: "/pricing", label: t("pricing") },
-    { href: "/blog", label: t("blog") },
-  ];
+    isFeatureEnabled("blog") && { href: "/blog", label: t("blog") },
+    isFeatureEnabled("docs") && { href: "/docs", label: t("docs") },
+  ].filter(Boolean) as Array<{ href: string; label: string }>;
 
   return (
     <header className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-40 w-full border-b backdrop-blur">

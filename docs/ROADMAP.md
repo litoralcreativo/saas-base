@@ -11,8 +11,8 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 | 3   | **Database** — `@saas/db` with Prisma schema (auth, organizations, billing, notifications), client singleton, seed, `.env.example`                                               | ✅      |
 | 4   | **Auth** — Better Auth (email+password, 2FA, OAuth, orgs client), middleware guards, login/signup pages, protected dashboard                                                     | ✅      |
 | 5   | **Billing** — Stripe subscriptions: plans, checkout, customer portal, webhooks, pricing page, billing tab in dashboard                                                           | ✅      |
-| 6   | **Email** — `@saas/email` with react-email + Resend (welcome, verification, reset password, invoice templates) + sending helper                                                  | ⏳ next |
-| 7   | **AI** — `@saas/ai` with Vercel AI SDK (provider-agnostic helper + streaming chat example)                                                                                       | ⏳      |
+| 6   | **Email** — `@saas/email` with react-email + Resend (welcome, verification, reset password, invoice templates) + sending helper                                                  | ✅      |
+| 7   | **AI** — `@saas/ai` with Vercel AI SDK (provider-agnostic helper + streaming chat example)                                                                                       | ⏳ next |
 | 8   | **Blog** — MDX posts in-repo, blog index + post pages, localized                                                                                                                 | ⏳      |
 | 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | ⏳      |
 | 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ⏳      |
@@ -22,4 +22,4 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 
 ## Current focus
 
-**Phase 6 — Email.** Build `packages/email` with react-email + Resend, wire welcome/verification/reset/invoice emails into auth and billing events, add an `Email` dashboard section.
+**Phase 7 — AI.** Build `packages/ai` with the Vercel AI SDK: a provider-agnostic helper plus a streaming chat example page in the web app.

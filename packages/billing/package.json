@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@saas/db": "workspace:*",
+    "@saas/email": "workspace:*",
     "stripe": "^18.5.0"
   },
   "peerDependencies": {

@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { organization, twoFactor } from "better-auth/plugins";
 import { prisma } from "@saas/db";
+import { sendPasswordResetEmail, sendVerificationEmail, sendWelcomeEmail } from "@saas/email";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL;
 const secret = process.env.BETTER_AUTH_SECRET;
@@ -34,6 +35,24 @@ export const auth = betterAuth({
     minPasswordLength: 8,
     requireEmailVerification: process.env.AUTH_REQUIRE_EMAIL_VERIFICATION === "true",
     autoSignIn: true,
+    sendResetPassword: async ({ user, url }) => {
+      await sendPasswordResetEmail({ to: user.email, name: user.name, url });
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: process.env.AUTH_REQUIRE_EMAIL_VERIFICATION === "true",
+    sendVerificationEmail: async ({ user, url }) => {
+      await sendVerificationEmail({ to: user.email, name: user.name, url });
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          await sendWelcomeEmail({ to: user.email, name: user.name });
+        },
+      },
+    },
   },
   user: {
     additionalFields: {

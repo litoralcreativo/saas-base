@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@saas/db": "workspace:*",
+    "@saas/email": "workspace:*",
     "better-auth": "^1.6.26"
   },
   "peerDependencies": {

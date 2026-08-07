@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 import { prisma } from "@saas/db";
+import { sendInvoiceEmail } from "@saas/email";
 import { getStripe } from "./stripe";
 import { getPlanByStripePrice } from "./plans";
 
@@ -54,6 +55,28 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   });
 }
 
+async function handleInvoicePaid(invoice: Stripe.Invoice) {
+  const customerId = invoice.customer as string;
+  const customer = await prisma.customer.findUnique({
+    where: { stripeCustomerId: customerId },
+    include: { user: true },
+  });
+  if (!customer?.user) return;
+
+  const user = customer.user;
+  const amount = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: invoice.currency.toUpperCase(),
+  }).format(invoice.amount_paid / 100);
+
+  await sendInvoiceEmail({
+    to: user.email,
+    name: user.name ?? "there",
+    amount,
+    billingUrl: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/dashboard/billing`,
+  });
+}
+
 export async function handleWebhook(request: Request): Promise<Response> {
   const signature = request.headers.get("stripe-signature");
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -81,6 +104,9 @@ export async function handleWebhook(request: Request): Promise<Response> {
       case "customer.subscription.updated":
       case "customer.subscription.deleted":
         await upsertSubscription(event.data.object as Stripe.Subscription);
+        break;
+      case "invoice.paid":
+        await handleInvoicePaid(event.data.object as Stripe.Invoice);
         break;
       default:
         break;

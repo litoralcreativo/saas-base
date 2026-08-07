@@ -6,19 +6,19 @@ Includes auth, subscriptions/billing, email, AI, blogging, notifications, organi
 
 ## Stack
 
-| Concern   | Choice                                                     |
-| --------- | ---------------------------------------------------------- |
-| Monorepo  | pnpm workspaces + Turborepo                                |
-| Framework | Next.js 15 (App Router, Turbopack) + React 19 + TypeScript |
-| Styling   | Tailwind CSS v4 + shadcn/ui                                |
-| i18n      | next-intl (EN default, `as-needed` prefix; ES optional)    |
-| Auth      | Better Auth (email+password, 2FA, OAuth, organizations)    |
-| Database  | Prisma + Supabase Postgres                                 |
-| Billing   | Stripe (subscriptions, customer portal, webhooks)          |
-| Email     | react-email + Resend _(planned)_                           |
-| AI        | Vercel AI SDK _(planned)_                                  |
-| Blog      | MDX _(planned)_                                            |
-| Deploy    | Vercel                                                     |
+| Concern   | Choice                                                       |
+| --------- | ------------------------------------------------------------ |
+| Monorepo  | pnpm workspaces + Turborepo                                  |
+| Framework | Next.js 15 (App Router, Turbopack) + React 19 + TypeScript   |
+| Styling   | Tailwind CSS v4 + shadcn/ui                                  |
+| i18n      | next-intl (EN default, `as-needed` prefix; ES optional)      |
+| Auth      | Better Auth (email+password, 2FA, OAuth, organizations)      |
+| Database  | Prisma + Supabase Postgres                                   |
+| Billing   | Stripe (subscriptions, customer portal, webhooks)            |
+| Email     | react-email + Resend (welcome, verification, reset, invoice) |
+| AI        | Vercel AI SDK _(planned)_                                    |
+| Blog      | MDX _(planned)_                                              |
+| Deploy    | Vercel                                                       |
 
 ## Repository structure
 
@@ -29,6 +29,7 @@ packages/
   auth/                 Better Auth server + client setup
   billing/              Stripe plans, checkout, portal, webhooks
   db/                   Prisma schema, client, seed
+  email/                react-email templates + Resend client (welcome, verification, reset, invoice)
   i18n/                 next-intl routing, middleware, messages (en/es)
   ui/                   shadcn/ui components + design tokens (globals.css)
   utils/                shared helpers (dates, currency, formatters)
@@ -65,6 +66,7 @@ See [`apps/web/.env.example`](apps/web/.env.example) for the full list and comme
 - `DATABASE_URL` — Supabase Postgres connection string
 - `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` — Stripe (only needed for billing at runtime)
 - `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_BUSINESS_MONTHLY`, `STRIPE_PRICE_BUSINESS_YEARLY` — Stripe price IDs for the plans
+- `RESEND_API_KEY` / `EMAIL_FROM` — Resend (only needed when actually sending emails at runtime)
 
 ## Scripts (root)
 

@@ -60,6 +60,21 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - **Turbopack dev warnings** about `@prisma/client` being external (pnpm hoisting): added `@prisma/client` to `apps/web` dependencies.
 - Verified: `/pricing`, `/es/pricing` → 200; `/dashboard` anon → 307 `/login`; `/api/billing/checkout` anon → 307; `pnpm typecheck` / `lint` / `build` all green.
 
+## Phase 6 — Email ✅
+
+- `@saas/email`: react-email (`@react-email/components` 0.0.36, `@react-email/render` 1.4.0) + Resend 4.8.0.
+- Templates in `packages/email/src/emails/`: shared `EmailLayout` (preview, header, cta button, footer) + `WelcomeEmail`, `VerificationEmail`, `ResetPasswordEmail`, `InvoiceEmail`; barrel re-exports them.
+- `sendEmail` helper: lazy `getResend()` (never constructs the client at module load), renders via `render()` and sends through Resend. `EMAIL_FROM` env with `onboarding@yourdomain.com` default. `renderEmail()` helper also exported (renders a template to HTML string without sending).
+- Wired into **auth** (`packages/auth/src/auth.ts`): `emailAndPassword.sendResetPassword` → `sendPasswordResetEmail`; `emailVerification.sendOnSignUp` (only when email verification is required) → `sendVerificationEmail`; `databaseHooks.user.create.after` → `sendWelcomeEmail`.
+- Wired into **billing** (`packages/billing/src/webhooks.ts`): `handleInvoicePaid` formats amount with `Intl.NumberFormat` (currency from `invoice.currency.toUpperCase()`) and sends `InvoiceEmail`; added `case "invoice.paid"`.
+- **Gotchas (React Email / pnpm)**:
+  - `render()` from `@react-email/render` is **async** in v1.4 — must `await render(...)`.
+  - Any package containing JSX must use a `.tsx` extension; the email barrel is `src/index.tsx`.
+  - Consumers importing a JSX package need `"jsx": "react-jsx"` in their tsconfig (added to `@saas/auth` and `@saas/billing`).
+  - **pnpm strict hoisting**: `apps/web` cannot `import "@react-email/render"` directly (not a direct dep). `@saas/email` added to `apps/web` deps; the test route used the package's `renderEmail()` instead of importing `@react-email/render` in the app.
+  - `.next/types` can go stale after deleting a route — `pnpm typecheck` fails with TS2307 until `.next` is removed.
+- Verified: temp route `/api/test-emails` rendered all 4 templates (≈3.5 kB each) → 200; route removed after validation. `pnpm typecheck` / `lint` / `build` all green.
+
 ## Next
 
-Phase 6 — Email (`@saas/email` with react-email + Resend).
+Phase 7 — AI (`@saas/ai` with Vercel AI SDK, streaming chat example).

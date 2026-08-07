@@ -1,6 +1,7 @@
 {
   "extends": "@saas/tsconfig/node.json",
   "compilerOptions": {
+    "jsx": "react-jsx",
     "types": ["node"]
   },
   "include": ["src/**/*.ts"]

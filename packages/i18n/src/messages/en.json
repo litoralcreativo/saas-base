@@ -92,7 +92,21 @@
     "save": "Save 20%",
     "perMonth": "/month",
     "popular": "Most popular",
-    "featuresLabel": "What's included"
+    "featuresLabel": "What's included",
+    "choose": "Choose {name}",
+    "currentPlan": "Current plan",
+    "getStarted": "Get started"
+  },
+  "billing": {
+    "title": "Billing",
+    "currentPlan": "Current plan",
+    "renewsOn": "Renews on {date}",
+    "neverRenews": "Renews automatically",
+    "manage": "Manage billing",
+    "noSubscription": "You are on the Free plan. Upgrade to unlock more.",
+    "upgrade": "See plans",
+    "checkoutSuccess": "Payment successful. Welcome aboard!",
+    "checkoutCancelled": "Checkout cancelled. No charges were made."
   },
   "dashboard": {
     "title": "Dashboard",

@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@prisma/client": "6.19.3",
     "@saas/auth": "workspace:*",
+    "@saas/billing": "workspace:*",
     "@saas/i18n": "workspace:*",
     "@saas/ui": "workspace:*",
     "@saas/utils": "workspace:*",

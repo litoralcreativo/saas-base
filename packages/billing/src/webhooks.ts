@@ -1,0 +1,94 @@
+import type Stripe from "stripe";
+import { prisma } from "@saas/db";
+import { getStripe } from "./stripe";
+import { getPlanByStripePrice } from "./plans";
+
+async function upsertSubscription(subscription: Stripe.Subscription) {
+  const customerId = subscription.customer as string;
+  const customer = await prisma.customer.findUnique({
+    where: { stripeCustomerId: customerId },
+  });
+  if (!customer) {
+    console.warn(`[billing] No local customer for Stripe customer ${customerId}`);
+    return;
+  }
+
+  const item = subscription.items.data[0];
+  const priceId = item?.price.id ?? null;
+  const plan = getPlanByStripePrice(priceId);
+
+  await prisma.subscription.upsert({
+    where: { stripeSubscriptionId: subscription.id },
+    create: {
+      id: crypto.randomUUID(),
+      userId: customer.userId,
+      customerId: customer.id,
+      stripeSubscriptionId: subscription.id,
+      stripePriceId: priceId,
+      status: subscription.status,
+      plan: plan?.id ?? "free",
+      currentPeriodStart: new Date((item?.current_period_start ?? 0) * 1000),
+      currentPeriodEnd: new Date((item?.current_period_end ?? 0) * 1000),
+      cancelAtPeriodEnd: subscription.cancel_at_period_end,
+    },
+    update: {
+      stripePriceId: priceId,
+      status: subscription.status,
+      plan: plan?.id ?? "free",
+      currentPeriodStart: new Date((item?.current_period_start ?? 0) * 1000),
+      currentPeriodEnd: new Date((item?.current_period_end ?? 0) * 1000),
+      cancelAtPeriodEnd: subscription.cancel_at_period_end,
+    },
+  });
+}
+
+async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
+  const userId = session.client_reference_id ?? session.metadata?.userId;
+  const customerId = session.customer as string;
+  if (!userId || !customerId) return;
+
+  await prisma.customer.upsert({
+    where: { userId },
+    create: { id: crypto.randomUUID(), userId, stripeCustomerId: customerId },
+    update: { stripeCustomerId: customerId },
+  });
+}
+
+export async function handleWebhook(request: Request): Promise<Response> {
+  const signature = request.headers.get("stripe-signature");
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+
+  if (!signature || !secret) {
+    return new Response("Missing signature or webhook secret", { status: 400 });
+  }
+
+  const body = await request.text();
+
+  let event: Stripe.Event;
+  try {
+    event = getStripe().webhooks.constructEvent(body, signature, secret);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Invalid signature";
+    return new Response(`Webhook signature verification failed: ${message}`, { status: 400 });
+  }
+
+  try {
+    switch (event.type) {
+      case "checkout.session.completed":
+        await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
+        break;
+      case "customer.subscription.created":
+      case "customer.subscription.updated":
+      case "customer.subscription.deleted":
+        await upsertSubscription(event.data.object as Stripe.Subscription);
+        break;
+      default:
+        break;
+    }
+  } catch (error) {
+    console.error("[billing] Webhook handler error:", error);
+    return new Response("Webhook handler error", { status: 500 });
+  }
+
+  return new Response(null, { status: 200 });
+}

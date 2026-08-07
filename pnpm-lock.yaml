@@ -40,9 +40,15 @@ importers:
 
   apps/web:
     dependencies:
+      "@prisma/client":
+        specifier: 6.19.3
+        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
       "@saas/auth":
         specifier: workspace:*
         version: link:../../packages/auth
+      "@saas/billing":
+        specifier: workspace:*
+        version: link:../../packages/billing
       "@saas/i18n":
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -116,6 +122,34 @@ importers:
       react:
         specifier: ^19.0.0
         version: 19.1.0
+    devDependencies:
+      "@saas/eslint-config":
+        specifier: workspace:*
+        version: link:../eslint-config
+      "@saas/tsconfig":
+        specifier: workspace:*
+        version: link:../tsconfig
+      "@types/node":
+        specifier: ^22
+        version: 22.20.1
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+
+  packages/billing:
+    dependencies:
+      "@saas/db":
+        specifier: workspace:*
+        version: link:../db
+      next:
+        specifier: ^15.0.0
+        version: 15.5.23(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react:
+        specifier: ^19.0.0
+        version: 19.1.0
+      stripe:
+        specifier: ^18.5.0
+        version: 18.5.0(@types/node@22.20.1)
     devDependencies:
       "@saas/eslint-config":
         specifier: workspace:*
@@ -4770,6 +4804,13 @@ packages:
         integrity: sha512-bVWawvoZoBYpp6yIoQtQXHZjmz35RSVHnUOTefl8Vcjr8snTPY1wnpSPMWekcFwbxI6gtmT7rSYPFvz71ldiOA==,
       }
 
+  qs@6.15.3:
+    resolution:
+      {
+        integrity: sha512-O9gl3zCl5h5blw1KGUzQKhA5oUXSl8rwUIM5o0S3nCXMliSvy5Dzx7/DJcI+SwgICv+IneSZwhBh1oSyEHA71A==,
+      }
+    engines: { node: ">=0.6" }
+
   queue-microtask@1.2.3:
     resolution:
       {
@@ -5109,6 +5150,18 @@ packages:
         integrity: sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==,
       }
     engines: { node: ">=8" }
+
+  stripe@18.5.0:
+    resolution:
+      {
+        integrity: sha512-Hp+wFiEQtCB0LlNgcFh5uVyKznpDjzyUZ+CNVEf+I3fhlYvh7rZruIg+jOwzJRCpy0ZTPMjlzm7J2/M2N6d+DA==,
+      }
+    engines: { node: ">=12.*" }
+    peerDependencies:
+      "@types/node": ">=12.x.x"
+    peerDependenciesMeta:
+      "@types/node":
+        optional: true
 
   styled-jsx@5.1.6:
     resolution:
@@ -8236,6 +8289,11 @@ snapshots:
 
   pure-rand@6.1.0: {}
 
+  qs@6.15.3:
+    dependencies:
+      es-define-property: 1.0.1
+      side-channel: 1.1.1
+
   queue-microtask@1.2.3: {}
 
   radix-ui@1.6.7(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
@@ -8563,6 +8621,12 @@ snapshots:
       es-object-atoms: 1.1.2
 
   strip-json-comments@3.1.1: {}
+
+  stripe@18.5.0(@types/node@22.20.1):
+    dependencies:
+      qs: 6.15.3
+    optionalDependencies:
+      "@types/node": 22.20.1
 
   styled-jsx@5.1.6(react@19.1.0):
     dependencies:

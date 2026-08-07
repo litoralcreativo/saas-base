@@ -92,7 +92,21 @@
     "save": "Ahorra 20%",
     "perMonth": "/mes",
     "popular": "Más popular",
-    "featuresLabel": "Qué incluye"
+    "featuresLabel": "Qué incluye",
+    "choose": "Elegir {name}",
+    "currentPlan": "Plan actual",
+    "getStarted": "Empezar"
+  },
+  "billing": {
+    "title": "Facturación",
+    "currentPlan": "Plan actual",
+    "renewsOn": "Se renueva el {date}",
+    "neverRenews": "Se renueva automáticamente",
+    "manage": "Gestionar facturación",
+    "noSubscription": "Estás en el plan Free. Mejora para desbloquear más.",
+    "upgrade": "Ver planes",
+    "checkoutSuccess": "Pago exitoso. ¡Bienvenido!",
+    "checkoutCancelled": "Checkout cancelado. No se realizaron cargos."
   },
   "dashboard": {
     "title": "Panel",

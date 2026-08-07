@@ -24,6 +24,8 @@ model User {
   banned                Boolean   @default(false)
   twoFactorEnabled      Boolean   @default(false)
   twoFactorAuthenticated Boolean  @default(false)
+  twoFactorSecret       String?
+  backupCodes           String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
 

@@ -55,3 +55,7 @@ jobs:
 
       - name: Build
         run: pnpm build
+        env:
+          BETTER_AUTH_SECRET: "ci-secret-for-build-only"
+          NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/saas_base?schema=public"

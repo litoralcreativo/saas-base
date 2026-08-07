@@ -97,5 +97,25 @@
   "dashboard": {
     "title": "Panel",
     "welcome": "¡Hola de nuevo, {name}!"
+  },
+  "auth": {
+    "loginTitle": "Inicia sesión en tu cuenta",
+    "signupTitle": "Crea tu cuenta",
+    "welcomeBack": "Ingresa tus datos para continuar.",
+    "signupSubtitle": "Empieza tu prueba gratis. Sin tarjeta de crédito.",
+    "noAccount": "¿No tienes cuenta?",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "signIn": "Iniciar sesión",
+    "signInLoading": "Iniciando sesión...",
+    "signUp": "Crear cuenta",
+    "signUpLoading": "Creando cuenta...",
+    "name": "Nombre",
+    "email": "Email",
+    "password": "Contraseña",
+    "passwordMin": "La contraseña debe tener al menos 8 caracteres.",
+    "orContinueWith": "o continúa con",
+    "continueWithGithub": "Continuar con GitHub",
+    "continueWithGoogle": "Continuar con Google",
+    "error": "Email o contraseña inválidos."
   }
 }

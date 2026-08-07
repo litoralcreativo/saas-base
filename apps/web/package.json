@@ -10,9 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@saas/auth": "workspace:*",
     "@saas/i18n": "workspace:*",
     "@saas/ui": "workspace:*",
     "@saas/utils": "workspace:*",
+    "better-auth": "^1.6.26",
     "lucide-react": "^0.468.0",
     "next": "15.5.23",
     "next-intl": "^4.0.0",

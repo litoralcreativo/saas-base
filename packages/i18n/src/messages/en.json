@@ -97,5 +97,25 @@
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Welcome back, {name}!"
+  },
+  "auth": {
+    "loginTitle": "Sign in to your account",
+    "signupTitle": "Create your account",
+    "welcomeBack": "Enter your details below to get started.",
+    "signupSubtitle": "Start your free trial. No credit card required.",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "signInLoading": "Signing in...",
+    "signUp": "Create account",
+    "signUpLoading": "Creating account...",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordMin": "Password must be at least 8 characters.",
+    "orContinueWith": "or continue with",
+    "continueWithGithub": "Continue with GitHub",
+    "continueWithGoogle": "Continue with Google",
+    "error": "Invalid email or password."
   }
 }

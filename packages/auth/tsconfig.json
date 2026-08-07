@@ -1,0 +1,7 @@
+{
+  "extends": "@saas/tsconfig/node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

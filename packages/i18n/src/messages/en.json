@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "SaaS Base",
+    "description": "A production-ready SaaS starter — auth, billing, email, AI and more."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "search": "Search",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "notFound": "Not found",
+    "underConstruction": "This section is under construction."
+  },
+  "navigation": {
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "dashboard": "Dashboard",
+    "login": "Sign in",
+    "signup": "Get started",
+    "logout": "Sign out",
+    "settings": "Settings"
+  },
+  "home": {
+    "badge": "New: AI features are live",
+    "title": "Ship your SaaS faster with a battle-tested base",
+    "subtitle": "Auth, billing, email, AI and more — pre-wired and ready to customize. Stop rebuilding the boring parts.",
+    "primaryCta": "Get started",
+    "secondaryCta": "Learn more",
+    "featureTitle": "Everything you need to launch",
+    "featureSubtitle": "A modular foundation you can enable or disable per project.",
+    "features": {
+      "auth": {
+        "title": "Authentication",
+        "description": "Sign up, sign in, social login, magic links and 2FA out of the box."
+      },
+      "billing": {
+        "title": "Billing & Tiers",
+        "description": "Subscriptions, pricing pages, customer portal and webhooks with Stripe."
+      },
+      "email": {
+        "title": "Email",
+        "description": "Transactional templates and delivery via Resend."
+      },
+      "ai": {
+        "title": "AI",
+        "description": "Streaming chat and generation helpers powered by the Vercel AI SDK."
+      },
+      "blog": {
+        "title": "Blog",
+        "description": "MDX-powered content with zero CMS cost."
+      },
+      "i18n": {
+        "title": "Internationalization",
+        "description": "English by default with Spanish support and one-click language switching."
+      }
+    },
+    "ctaTitle": "Ready to build?",
+    "ctaSubtitle": "Clone the template, run the scaffold, and deploy in minutes."
+  },
+  "footer": {
+    "tagline": "The reusable foundation for your next SaaS.",
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "rights": "All rights reserved."
+  },
+  "pricing": {
+    "title": "Simple, transparent pricing",
+    "subtitle": "Start free. Upgrade when you're ready.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save 20%",
+    "perMonth": "/month",
+    "popular": "Most popular",
+    "featuresLabel": "What's included"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}!"
+  }
+}

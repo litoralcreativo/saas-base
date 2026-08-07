@@ -1,0 +1,12 @@
+{
+  "extends": "@saas/tsconfig/nextjs.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@saas/ui/components/*": ["./src/components/*"],
+      "@saas/ui/lib/*": ["./src/lib/*"],
+      "@saas/ui/hooks/*": ["./src/hooks/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "components.json"]
+}

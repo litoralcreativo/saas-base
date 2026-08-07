@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "SaaS Base",
+    "description": "Un starter SaaS listo para producción: auth, billing, email, IA y más."
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "save": "Guardar",
+    "saving": "Guardando...",
+    "cancel": "Cancelar",
+    "submit": "Enviar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "back": "Volver",
+    "next": "Siguiente",
+    "search": "Buscar",
+    "email": "Email",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "language": "Idioma",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema",
+    "notFound": "No encontrado",
+    "underConstruction": "Esta sección está en construcción."
+  },
+  "navigation": {
+    "home": "Inicio",
+    "features": "Funciones",
+    "pricing": "Precios",
+    "blog": "Blog",
+    "dashboard": "Panel",
+    "login": "Iniciar sesión",
+    "signup": "Empezar",
+    "logout": "Cerrar sesión",
+    "settings": "Ajustes"
+  },
+  "home": {
+    "badge": "Nuevo: funciones de IA activas",
+    "title": "Lanza tu SaaS más rápido con una base probada",
+    "subtitle": "Auth, billing, email, IA y más — ya integrados y listos para personalizar. Deja de reconstruir lo aburrido.",
+    "primaryCta": "Empezar",
+    "secondaryCta": "Saber más",
+    "featureTitle": "Todo lo que necesitas para lanzar",
+    "featureSubtitle": "Una base modular que puedes activar o desactivar según el proyecto.",
+    "features": {
+      "auth": {
+        "title": "Autenticación",
+        "description": "Registro, login, acceso social, magic links y 2FA listos de fábrica."
+      },
+      "billing": {
+        "title": "Billing y Planes",
+        "description": "Suscripciones, página de precios, portal del cliente y webhooks con Stripe."
+      },
+      "email": {
+        "title": "Email",
+        "description": "Plantillas transaccionales y envío vía Resend."
+      },
+      "ai": {
+        "title": "IA",
+        "description": "Chat con streaming y helpers de generación con Vercel AI SDK."
+      },
+      "blog": {
+        "title": "Blog",
+        "description": "Contenido en MDX con cero costo de CMS."
+      },
+      "i18n": {
+        "title": "Internacionalización",
+        "description": "Inglés por defecto con soporte de español y cambio de idioma en un clic."
+      }
+    },
+    "ctaTitle": "¿Listo para construir?",
+    "ctaSubtitle": "Clona el template, ejecuta el scaffold y despliega en minutos."
+  },
+  "footer": {
+    "tagline": "La base reutilizable para tu próximo SaaS.",
+    "product": "Producto",
+    "resources": "Recursos",
+    "legal": "Legal",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de servicio",
+    "rights": "Todos los derechos reservados."
+  },
+  "pricing": {
+    "title": "Precios simples y transparentes",
+    "subtitle": "Empieza gratis. Mejora cuando estés listo.",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "save": "Ahorra 20%",
+    "perMonth": "/mes",
+    "popular": "Más popular",
+    "featuresLabel": "Qué incluye"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "welcome": "¡Hola de nuevo, {name}!"
+  }
+}

@@ -1,12 +1,16 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@saas/i18n/navigation";
+import { getCurrentUser } from "@saas/auth/server";
 import { Button } from "@saas/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { isFeatureEnabled } from "@/config/features";
 
 export async function SiteHeader() {
   const t = await getTranslations("navigation");
+  const user = await getCurrentUser();
+  const notificationsEnabled = isFeatureEnabled("notifications");
 
   const links = [
     { href: "/#features", label: t("features") },
@@ -38,6 +42,7 @@ export async function SiteHeader() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <LanguageSwitcher />
+          {notificationsEnabled && user && <NotificationBell />}
           <Button asChild variant="ghost" className="hidden sm:inline-flex">
             <Link href="/login">{t("login")}</Link>
           </Button>

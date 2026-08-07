@@ -34,6 +34,9 @@
     "news": "Novedades",
     "docs": "Docs",
     "dashboard": "Panel",
+    "chat": "Chat",
+    "billing": "Facturación",
+    "notifications": "Notificaciones",
     "login": "Iniciar sesión",
     "signup": "Empezar",
     "logout": "Cerrar sesión",
@@ -135,6 +138,29 @@
     "title": "Novedades",
     "subtitle": "Actualizaciones del producto, lanzamientos y anuncios.",
     "back": "Volver a novedades"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "subtitle": "Mantente al día con lo que importa.",
+    "empty": "Estás al día.",
+    "markAllRead": "Marcar todo como leído",
+    "markRead": "Marcar como leída",
+    "settings": "Ajustes de notificaciones",
+    "backToNotifications": "Volver a notificaciones",
+    "settingsTitle": "Ajustes de notificaciones",
+    "settingsSubtitle": "Elige cómo quieres recibir notificaciones.",
+    "inApp": "En la app",
+    "inAppDescription": "Mostrar notificaciones dentro de la aplicación.",
+    "email": "Email",
+    "emailDescription": "Enviarme un resumen diario por email.",
+    "channels": "Canales",
+    "types": {
+      "billing": "Facturación",
+      "team": "Equipo",
+      "system": "Sistema"
+    },
+    "notification": "Notificación",
+    "saveError": "No se pudieron guardar tus preferencias. Inténtalo de nuevo."
   },
   "auth": {
     "loginTitle": "Inicia sesión en tu cuenta",

@@ -17,6 +17,7 @@
   "dependencies": {
     "@saas/db": "workspace:*",
     "@saas/email": "workspace:*",
+    "@saas/notifications": "workspace:*",
     "stripe": "^18.5.0"
   },
   "peerDependencies": {

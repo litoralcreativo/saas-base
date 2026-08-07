@@ -17,6 +17,7 @@
     "@saas/billing": "workspace:*",
     "@saas/email": "workspace:*",
     "@saas/i18n": "workspace:*",
+    "@saas/notifications": "workspace:*",
     "@saas/ui": "workspace:*",
     "@saas/utils": "workspace:*",
     "ai": "^7.0.56",

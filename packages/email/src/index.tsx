@@ -50,4 +50,5 @@ export async function sendInvoiceEmail(input: {
 }
 
 export { sendEmail, renderEmail } from "./client";
+export { EmailLayout } from "./emails/email-layout";
 export { WelcomeEmail, VerificationEmail, ResetPasswordEmail, InvoiceEmail } from "./emails";

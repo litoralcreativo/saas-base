@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { prisma } from "@saas/db";
 import { sendInvoiceEmail } from "@saas/email";
+import { createNotification } from "@saas/notifications";
 import { getStripe } from "./stripe";
 import { getPlanByStripePrice } from "./plans";
 
@@ -74,6 +75,15 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
     name: user.name ?? "there",
     amount,
     billingUrl: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/dashboard/billing`,
+  });
+
+  await createNotification({
+    userId: user.id,
+    type: "billing",
+    title: `Payment received — ${amount}`,
+    body: "Your invoice has been paid. Check your billing overview for details.",
+    href: "/dashboard/billing",
+    data: { invoiceId: invoice.id, amount },
   });
 }
 

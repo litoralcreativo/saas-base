@@ -115,6 +115,29 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - **Dots in slugs break unprefixed (default-locale) URLs**: with `localePrefix: "as-needed"`, a static segment containing a dot (e.g. `v0.1-available`) 404s on `/news/v0.1-available` while `/en/news/v0.1-available` works — the internal locale rewrite mishandles dotted segments. Avoid dots in slugs (`v0-1-available`).
 - Verified: `pnpm typecheck` / `lint` green; `pnpm build` + runtime smoke: `/news`, `/es/news`, `/news/[slug]` → 200; `/blog` (old path) → 404; ES nav shows "Novedades"; home links to `/news`.
 
+## Phase 9 — Notifications 🔨
+
+- **Decisions (user survey)**: in-app notifications bell in the **global header** (logged-in only, flag-gated); **helper + cron route** for the daily email digest (no external scheduler dependency); **yes** to minimal dashboard nav tabs.
+- `@saas/notifications` package (`packages/notifications/`): types (`NOTIFICATION_TYPES = ["billing", "team", "system"]`), `createNotification` (respects the user's `inApp` preference per type — skips creation when disabled), `getNotifications` (desc), `getUnreadCount`, `markNotificationsRead(userId, ids?)` (all unread when `ids` omitted), `getNotificationPreferences`/`updateNotificationPreference` (upsert on `userId_type`; defaults `inApp: true`, `email: true`), and `DigestEmail` (react-email template reusing `EmailLayout` from `@saas/email`).
+- Digest senders (`packages/notifications/src/digest.tsx`, JSX → `.tsx`): `sendNotificationDigest(userId)` gathers today's unread notifications, filters out types the user disabled by email, sends one digest; `sendDigestsForAll()` fans out to every user with today's unread items (per-user try/catch). `server-only` + lazy/real Prisma only.
+- Prisma models `Notification` + `NotificationPreference` already existed (Phase 3) — no migration needed.
+- API routes (`requireUser` from `@saas/auth/server`):
+  - `GET /api/notifications` (optional `limit`), `GET /api/notifications/unread-count`, `POST /api/notifications/read` (`{ ids? }`), `POST /api/notifications/preferences` (`{ type, inApp?, email? }`, validates type against `NOTIFICATION_TYPES`).
+  - `GET /api/cron/notifications-digest` — guarded by `x-cron-secret` header === `CRON_SECRET` env (added to `apps/web/.env.example`); calls `sendDigestsForAll()`.
+- Billing integration (`packages/billing/src/webhooks.ts`): `invoice.paid` now also `createNotification({ type: "billing", title, body, href: "/dashboard/billing", data: { invoiceId, amount } })` — in-app only; the daily email digest covers email.
+- UI:
+  - `NotificationBell` (`components/notifications/notification-bell.tsx`): client dropdown in the global `SiteHeader`, shown only when `notifications` flag on **and** a user is logged in; badge with unread count, polls every 30s + on window focus, fetches list on open, "mark all as read", mark-on-click + navigate to `href`, footer link to settings.
+  - Dashboard layout (`/[locale]/dashboard/layout.tsx`): minimal nav tabs (Dashboard, Chat, Billing, Notifications — hidden when flag off) + container; existing dashboard/billing/chat pages slimmed to content only.
+  - `/dashboard/notifications` page + `NotificationsList` client component (mark read / mark all read); `/dashboard/notifications/settings` page + `NotificationPreferencesForm` (per type × inApp/email switches, optimistic update + `toast` on error).
+- i18n: `notifications` namespace + `navigation.notifications`/`navigation.chat`/`navigation.billing` in `en.json`/`es.json`.
+- `@saas/ui/sonner` now re-exports `toast` (ui package already depended on `sonner`).
+- **Gotchas (this phase)**:
+  - Any package shipping JSX needs a `.tsx` extension (`digest.ts` → `digest.tsx`) and `@types/react`/`react`/`react-dom` as devDeps (mirrors `@saas/email`).
+  - **pnpm strict hoisting**: direct imports must be declared — `@react-email/components` added to `@saas/notifications` deps; the `Notification` type is imported from `@prisma/client` in `apps/web` (a direct dep there) and from `@saas/db` (which re-exports `@prisma/client`) in the package.
+  - `data?: Prisma.InputJsonValue` for the Prisma `Json` column — a bare `Record<string, unknown>` is not assignable.
+  - Serialized JSON API responses return `readAt`/`createdAt` as strings at runtime but Prisma types them `Date` — use `new Date()` (not `.toISOString()`) when optimistic-updating client state to stay type-compatible.
+- Verified: `pnpm typecheck` / `lint` / `build` green (all 10 workspace tasks). Smoke (dev server): `/`, `/en`, `/es`, `/en/news`, `/en/docs` → 200; `/api/cron/notifications-digest` without header → 401, with `x-cron-secret` → runs query (500 only because local Postgres isn't running); `/dashboard/notifications`(+`/settings`) and `/api/notifications*` anon → 307 to login.
+
 ## Next
 
-Phase 9 — Notifications.
+Phase 10 — Organizations.

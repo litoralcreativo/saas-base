@@ -65,6 +65,9 @@ importers:
       "@saas/i18n":
         specifier: workspace:*
         version: link:../../packages/i18n
+      "@saas/notifications":
+        specifier: workspace:*
+        version: link:../../packages/notifications
       "@saas/ui":
         specifier: workspace:*
         version: link:../../packages/ui
@@ -209,6 +212,9 @@ importers:
       "@saas/email":
         specifier: workspace:*
         version: link:../email
+      "@saas/notifications":
+        specifier: workspace:*
+        version: link:../notifications
       next:
         specifier: ^15.0.0
         version: 15.5.23(react-dom@19.1.2(react@19.1.2))(react@19.1.2)
@@ -346,6 +352,46 @@ importers:
       "@types/node":
         specifier: ^22
         version: 22.20.1
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+
+  packages/notifications:
+    dependencies:
+      "@react-email/components":
+        specifier: ^0.0.36
+        version: 0.0.36(react-dom@19.1.2(react@19.1.2))(react@19.1.2)
+      "@saas/db":
+        specifier: workspace:*
+        version: link:../db
+      "@saas/email":
+        specifier: workspace:*
+        version: link:../email
+      next:
+        specifier: ^15.0.0
+        version: 15.5.23(react-dom@19.1.2(react@19.1.2))(react@19.1.2)
+    devDependencies:
+      "@saas/eslint-config":
+        specifier: workspace:*
+        version: link:../eslint-config
+      "@saas/tsconfig":
+        specifier: workspace:*
+        version: link:../tsconfig
+      "@types/node":
+        specifier: ^22
+        version: 22.20.1
+      "@types/react":
+        specifier: ^19
+        version: 19.2.18
+      "@types/react-dom":
+        specifier: ^19
+        version: 19.2.4(@types/react@19.2.18)
+      react:
+        specifier: 19.1.2
+        version: 19.1.2
+      react-dom:
+        specifier: 19.1.2
+        version: 19.1.2(react@19.1.2)
       typescript:
         specifier: ^5
         version: 5.9.3

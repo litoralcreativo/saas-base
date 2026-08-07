@@ -34,6 +34,9 @@
     "news": "News",
     "docs": "Docs",
     "dashboard": "Dashboard",
+    "chat": "Chat",
+    "billing": "Billing",
+    "notifications": "Notifications",
     "login": "Sign in",
     "signup": "Get started",
     "logout": "Sign out",
@@ -135,6 +138,29 @@
     "title": "News",
     "subtitle": "Product updates, releases and announcements.",
     "back": "Back to news"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Stay up to date with what matters.",
+    "empty": "You're all caught up.",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "settings": "Notification settings",
+    "backToNotifications": "Back to notifications",
+    "settingsTitle": "Notification settings",
+    "settingsSubtitle": "Choose how you want to be notified.",
+    "inApp": "In-app",
+    "inAppDescription": "Show notifications in the app.",
+    "email": "Email",
+    "emailDescription": "Send me a daily digest by email.",
+    "channels": "Channels",
+    "types": {
+      "billing": "Billing",
+      "team": "Team",
+      "system": "System"
+    },
+    "notification": "Notification",
+    "saveError": "Could not save your preferences. Please try again."
   },
   "auth": {
     "loginTitle": "Sign in to your account",

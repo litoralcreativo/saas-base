@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 export const features = {
   news: true,
   docs: true,
-  notifications: false,
+  notifications: true,
 } as const;
 
 export type FeatureKey = keyof typeof features;

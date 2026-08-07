@@ -13,8 +13,8 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 | 5   | **Billing** — Stripe subscriptions: plans, checkout, customer portal, webhooks, pricing page, billing tab in dashboard                                                           | ✅     |
 | 6   | **Email** — `@saas/email` with react-email + Resend (welcome, verification, reset password, invoice templates) + sending helper                                                  | ✅     |
 | 7   | **AI** — `@saas/ai` with Vercel AI SDK (provider-agnostic helper + streaming chat example)                                                                                       | ✅     |
-| 8   | **Content foundation** — MDX news + optional public docs (in-repo, localized with EN fallback, feature-flagged via `apps/web/src/config/features.ts`)                            | 🔨     |
-| 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | ⏳     |
+| 8   | **Content foundation** — MDX news + optional public docs (in-repo, localized with EN fallback, feature-flagged via `apps/web/src/config/features.ts`)                            | ✅     |
+| 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | 🔨     |
 | 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ⏳     |
 | 11  | **Dashboard & product features** — usage limits by plan, onboarding, settings pages                                                                                              | ⏳     |
 | 12  | **Scaffolding CLI** — `pnpm scaffold` to clone/rename the template into a new product                                                                                            | ⏳     |
@@ -22,4 +22,4 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 
 ## Current focus
 
-**Phase 8 — Content foundation.** MDX content in-repo (`apps/web/content/<locale>/`), a localized news section (product updates/announcements: index + post pages), and an optional public docs section (grouped sidebar, catch-all routes) toggled by feature flags. Content resolves with an English fallback when a locale lacks a page.
+**Phase 9 — Notifications.** `@saas/notifications` package (in-app notifications + per-type preferences + email digest), bell in the global header with polling, dashboard notifications/settings pages, billing webhook integration, and a secret-guarded cron route for the daily digest.

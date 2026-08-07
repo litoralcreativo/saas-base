@@ -31,6 +31,7 @@ packages/
   db/                   Prisma schema, client, seed
   email/                react-email templates + Resend client (welcome, verification, reset, invoice)
   ai/                   Vercel AI SDK helpers (provider-agnostic model + streaming chat)
+  notifications/        in-app notifications, preferences + email digest helpers
   i18n/                 next-intl routing, middleware, messages (en/es)
   ui/                   shadcn/ui components + design tokens (globals.css)
   utils/                shared helpers (dates, currency, formatters)

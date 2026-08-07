@@ -4,6 +4,7 @@ export const features = {
   news: true,
   docs: true,
   notifications: true,
+  organizations: true,
 } as const;
 
 export type FeatureKey = keyof typeof features;

@@ -49,7 +49,10 @@ export const auth = betterAuth({
     user: {
       create: {
         after: async (user) => {
-          await sendWelcomeEmail({ to: user.email, name: user.name });
+          // Email delivery is optional in local development and must not block sign-up.
+          if (process.env.RESEND_API_KEY) {
+            await sendWelcomeEmail({ to: user.email, name: user.name });
+          }
         },
       },
     },

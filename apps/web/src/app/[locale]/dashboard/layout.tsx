@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@saas/i18n/navigation";
+import { OrganizationSwitcher } from "@/components/teams/organization-switcher";
 import { isFeatureEnabled } from "@/config/features";
 
 type Props = {
@@ -17,6 +18,7 @@ export default async function DashboardLayout({ children }: Props) {
       href: "/dashboard/notifications",
       label: t("notifications"),
     },
+    isFeatureEnabled("organizations") && { href: "/dashboard/teams", label: t("teams") },
   ].filter(Boolean) as Array<{ href: string; label: string }>;
 
   return (
@@ -32,6 +34,7 @@ export default async function DashboardLayout({ children }: Props) {
               {tab.label}
             </Link>
           ))}
+          {isFeatureEnabled("organizations") && <OrganizationSwitcher />}
         </div>
       </div>
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">{children}</main>

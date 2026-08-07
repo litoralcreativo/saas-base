@@ -115,7 +115,7 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - **Dots in slugs break unprefixed (default-locale) URLs**: with `localePrefix: "as-needed"`, a static segment containing a dot (e.g. `v0.1-available`) 404s on `/news/v0.1-available` while `/en/news/v0.1-available` works — the internal locale rewrite mishandles dotted segments. Avoid dots in slugs (`v0-1-available`).
 - Verified: `pnpm typecheck` / `lint` green; `pnpm build` + runtime smoke: `/news`, `/es/news`, `/news/[slug]` → 200; `/blog` (old path) → 404; ES nav shows "Novedades"; home links to `/news`.
 
-## Phase 9 — Notifications 🔨
+## Phase 9 — Notifications ✅
 
 - **Decisions (user survey)**: in-app notifications bell in the **global header** (logged-in only, flag-gated); **helper + cron route** for the daily email digest (no external scheduler dependency); **yes** to minimal dashboard nav tabs.
 - `@saas/notifications` package (`packages/notifications/`): types (`NOTIFICATION_TYPES = ["billing", "team", "system"]`), `createNotification` (respects the user's `inApp` preference per type — skips creation when disabled), `getNotifications` (desc), `getUnreadCount`, `markNotificationsRead(userId, ids?)` (all unread when `ids` omitted), `getNotificationPreferences`/`updateNotificationPreference` (upsert on `userId_type`; defaults `inApp: true`, `email: true`), and `DigestEmail` (react-email template reusing `EmailLayout` from `@saas/email`).
@@ -138,6 +138,19 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
   - Serialized JSON API responses return `readAt`/`createdAt` as strings at runtime but Prisma types them `Date` — use `new Date()` (not `.toISOString()`) when optimistic-updating client state to stay type-compatible.
 - Verified: `pnpm typecheck` / `lint` / `build` green (all 10 workspace tasks). Smoke (dev server): `/`, `/en`, `/es`, `/en/news`, `/en/docs` → 200; `/api/cron/notifications-digest` without header → 401, with `x-cron-secret` → runs query (500 only because local Postgres isn't running); `/dashboard/notifications`(+`/settings`) and `/api/notifications*` anon → 307 to login.
 
+## Phase 10 — Organizations ✅
+
+- `@saas/organizations` package wraps Better Auth's flat server API (`auth.api.createOrganization`, `listOrganizations`, `getFullOrganization`, membership/invitation methods) with request headers. It exports typed `OrgRole` (`owner`, `admin`, `member`) and server-only helpers; no Prisma migration was needed because the Better Auth organization models existed from Phase 3.
+- API routes are authenticated with `requireUser` and keep mutations server-side: organization list/create/detail/update/delete, activate an organization, leave, invite, role update/remove, cancel invitation, and accept/reject a user invitation.
+- Team notifications use the existing `team` notification type: an existing user receives an in-app notification when invited, a member is notified when their role changes or they are removed, and an inviter is notified when the invitation is accepted. Better Auth continues to enforce all organization permissions.
+- UI: feature-gated `/dashboard/teams` lists teams, creates organizations, switches the active organization, and handles pending invitations. `/dashboard/teams/[organizationId]` manages members, member roles, invitations, organization name, leaving and owner-only deletion. `OrganizationSwitcher` is shown in the dashboard nav when the user belongs to at least one organization.
+- i18n: `organizations` namespace and `navigation.teams` added for EN/ES. `features.organizations` is enabled; the pages call `requireFeature("organizations")`, so disabled builds surface a 404 and hide the dashboard tab/switcher.
+- **Gotchas (Better Auth 1.6)**:
+  - The client API is namespaced (`authClient.organization.create`), but the server API is flat: `auth.api.createOrganization`, `auth.api.listOrganizations`, `auth.api.updateMemberRole`, etc. `auth.api.organization.*` is not an API surface.
+  - Direct server API calls require the incoming `headers()` so Better Auth can resolve the session and update the active organization session state.
+  - `deleteOrganization` takes a POST-style `body`, `removeMember` takes `memberIdOrEmail`, and `cancelInvitation` only takes `invitationId`; rely on the endpoint types rather than assuming query shapes.
+- Verified: `pnpm typecheck`, `pnpm lint` and `pnpm --filter @saas/web build` green (11 workspaces). Dev smoke: `/` → 200; `/dashboard/teams`, `/dashboard/teams/example`, and `/api/organizations` anon → 307 login. Full member/invitation flows require a running local Postgres instance and authenticated test users.
+
 ## Next
 
-Phase 10 — Organizations.
+Phase 11 — Dashboard & product features.

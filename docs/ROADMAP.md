@@ -14,12 +14,12 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 | 6   | **Email** — `@saas/email` with react-email + Resend (welcome, verification, reset password, invoice templates) + sending helper                                                  | ✅     |
 | 7   | **AI** — `@saas/ai` with Vercel AI SDK (provider-agnostic helper + streaming chat example)                                                                                       | ✅     |
 | 8   | **Content foundation** — MDX news + optional public docs (in-repo, localized with EN fallback, feature-flagged via `apps/web/src/config/features.ts`)                            | ✅     |
-| 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | 🔨     |
-| 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ⏳     |
+| 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | ✅     |
+| 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ✅     |
 | 11  | **Dashboard & product features** — usage limits by plan, onboarding, settings pages                                                                                              | ⏳     |
 | 12  | **Scaffolding CLI** — `pnpm scaffold` to clone/rename the template into a new product                                                                                            | ⏳     |
 | 13  | **Deploy & release** — Vercel config, CI polish, docs, first tagged release                                                                                                      | ⏳     |
 
 ## Current focus
 
-**Phase 9 — Notifications.** `@saas/notifications` package (in-app notifications + per-type preferences + email digest), bell in the global header with polling, dashboard notifications/settings pages, billing webhook integration, and a secret-guarded cron route for the daily digest.
+**Phase 11 — Dashboard & product features.** Usage limits by plan, onboarding and settings pages built on top of the completed auth, billing, notifications and organization foundations.

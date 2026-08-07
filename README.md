@@ -32,6 +32,7 @@ packages/
   email/                react-email templates + Resend client (welcome, verification, reset, invoice)
   ai/                   Vercel AI SDK helpers (provider-agnostic model + streaming chat)
   notifications/        in-app notifications, preferences + email digest helpers
+  organizations/        Better Auth organization helpers + team notifications
   i18n/                 next-intl routing, middleware, messages (en/es)
   ui/                   shadcn/ui components + design tokens (globals.css)
   utils/                shared helpers (dates, currency, formatters)
@@ -39,7 +40,7 @@ packages/
   prettier-config/      shared Prettier config
   tsconfig/             shared TypeScript configs
   web/content/          in-repo MDX content (news + docs, localized)
-  web/src/config/       feature flags (news, docs, notifications)
+  web/src/config/       feature flags (news, docs, notifications, organizations)
 scripts/
   scaffold/             CLI to clone & rename the template (planned)
 .github/workflows/      CI (lint, typecheck, build)

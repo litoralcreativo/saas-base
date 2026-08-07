@@ -68,6 +68,9 @@ importers:
       "@saas/notifications":
         specifier: workspace:*
         version: link:../../packages/notifications
+      "@saas/organizations":
+        specifier: workspace:*
+        version: link:../../packages/organizations
       "@saas/ui":
         specifier: workspace:*
         version: link:../../packages/ui
@@ -392,6 +395,34 @@ importers:
       react-dom:
         specifier: 19.1.2
         version: 19.1.2(react@19.1.2)
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+
+  packages/organizations:
+    dependencies:
+      "@saas/auth":
+        specifier: workspace:*
+        version: link:../auth
+      "@saas/db":
+        specifier: workspace:*
+        version: link:../db
+      "@saas/notifications":
+        specifier: workspace:*
+        version: link:../notifications
+      next:
+        specifier: ^15.0.0
+        version: 15.5.23(react-dom@19.1.2(react@19.1.2))(react@19.1.2)
+    devDependencies:
+      "@saas/eslint-config":
+        specifier: workspace:*
+        version: link:../eslint-config
+      "@saas/tsconfig":
+        specifier: workspace:*
+        version: link:../tsconfig
+      "@types/node":
+        specifier: ^22
+        version: 22.20.1
       typescript:
         specifier: ^5
         version: 5.9.3

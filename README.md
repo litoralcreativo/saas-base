@@ -1,0 +1,82 @@
+# saas-base
+
+A production-ready, reusable **SaaS template** monorepo. Clone it, rename it, ship a new product.
+
+Includes auth, subscriptions/billing, email, AI, blogging, notifications, organizations, i18n, dashboard and a scaffolding CLI — each as an isolated workspace package so you only wire in what you need.
+
+## Stack
+
+| Concern   | Choice                                                     |
+| --------- | ---------------------------------------------------------- |
+| Monorepo  | pnpm workspaces + Turborepo                                |
+| Framework | Next.js 15 (App Router, Turbopack) + React 19 + TypeScript |
+| Styling   | Tailwind CSS v4 + shadcn/ui                                |
+| i18n      | next-intl (EN default, `as-needed` prefix; ES optional)    |
+| Auth      | Better Auth (email+password, 2FA, OAuth, organizations)    |
+| Database  | Prisma + Supabase Postgres                                 |
+| Billing   | Stripe (subscriptions, customer portal, webhooks)          |
+| Email     | react-email + Resend _(planned)_                           |
+| AI        | Vercel AI SDK _(planned)_                                  |
+| Blog      | MDX _(planned)_                                            |
+| Deploy    | Vercel                                                     |
+
+## Repository structure
+
+```
+apps/
+  web/                  Next.js application (App Router)
+packages/
+  auth/                 Better Auth server + client setup
+  billing/              Stripe plans, checkout, portal, webhooks
+  db/                   Prisma schema, client, seed
+  i18n/                 next-intl routing, middleware, messages (en/es)
+  ui/                   shadcn/ui components + design tokens (globals.css)
+  utils/                shared helpers (dates, currency, formatters)
+  eslint-config/        shared ESLint flat config
+  prettier-config/      shared Prettier config
+  tsconfig/             shared TypeScript configs
+scripts/
+  scaffold/             CLI to clone & rename the template (planned)
+.github/workflows/      CI (lint, typecheck, build)
+```
+
+## Getting started
+
+Requirements: Node.js ≥ 20, pnpm 10.
+
+```bash
+pnpm install                 # installs deps + runs prisma generate (postinstall)
+cp apps/web/.env.example apps/web/.env   # then fill in values
+pnpm dev                    # start apps/web at http://localhost:3000
+```
+
+The database schema lives in `packages/db/prisma/schema.prisma`. Apply changes with:
+
+```bash
+pnpm --filter @saas/db run db:migrate --name <migration>
+```
+
+## Environment variables
+
+See [`apps/web/.env.example`](apps/web/.env.example) for the full list and comments. Minimum set to run locally:
+
+- `NEXT_PUBLIC_APP_URL` — base URL of the app
+- `BETTER_AUTH_SECRET` — generate with `openssl rand -base64 32` (required, build fails without it)
+- `DATABASE_URL` — Supabase Postgres connection string
+- `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` — Stripe (only needed for billing at runtime)
+- `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_BUSINESS_MONTHLY`, `STRIPE_PRICE_BUSINESS_YEARLY` — Stripe price IDs for the plans
+
+## Scripts (root)
+
+| Command          | Description                               |
+| ---------------- | ----------------------------------------- |
+| `pnpm dev`       | Run the web app in dev mode (Turbopack)   |
+| `pnpm build`     | Production build                          |
+| `pnpm lint`      | ESLint across all packages                |
+| `pnpm typecheck` | TypeScript `--noEmit` across all packages |
+| `pnpm format`    | Prettier write                            |
+| `pnpm scaffold`  | Scaffold a new project from this template |
+
+## Roadmap & progress
+
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full phase plan and [`docs/PROGRESS.md`](docs/PROGRESS.md) for a detailed, per-phase log including decisions and gotchas encountered.

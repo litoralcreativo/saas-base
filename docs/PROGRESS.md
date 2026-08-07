@@ -1,0 +1,65 @@
+# Progress log
+
+Detailed per-phase record of what was built, decisions taken, and gotchas found. Updated as phases are completed.
+
+## Phase 1 — Monorepo scaffold ✅
+
+- Initialized git repo at `D:\DOCUMENTOS\WEB_PROJECTS\saas-base` (git identity: `Litoral Creatives <litoralcreatives@gmail.com>`).
+- pnpm workspace: `apps/*`, `packages/*`; root `pnpm-workspace.yaml`.
+- Turborepo config (`turbo.json`) with `build`, `lint`, `typecheck`, `dev`, `clean` tasks.
+- Shared configs as packages: `@saas/eslint-config` (flat), `@saas/prettier-config`, `@saas/tsconfig`.
+- husky + lint-staged for pre-commit formatting/linting.
+- GitHub Actions CI: quality (lint + typecheck) and build jobs.
+- `@saas/utils` package (date/currency/formatters).
+- Environment: Node v22.12.0, pnpm 10.34.5.
+- **Pins (important)**: ESLint `^9` and TypeScript `^5` — v10 / v7 break `eslint-plugin-react` peer deps.
+
+## Phase 2 — Web app base ✅
+
+- `apps/web`: Next.js 15 App Router with `src/` dir, TypeScript.
+- `@saas/ui`: 23 shadcn/ui components, design tokens in `packages/ui/src/styles/globals.css`.
+- Workspace imports use subpath exports (`@saas/ui/button`) — avoids barrel import issues; `@saas/ui` package exports use wildcard patterns (`./components/*.tsx`, `./lib/*.ts`, `./hooks/*.ts`).
+- `@saas/i18n`: next-intl routing (`locales: en, es`, `defaultLocale: en`, `localePrefix: "as-needed"`), navigation helpers, middleware, messages in `en.json` / `es.json`.
+- Landing/home page with features grid, localized not-found page, theme toggle, language switcher, site header/footer.
+- Verified: `/`, `/pricing`, `/es/pricing` → 200; `/en` → 307 → `/`; `/en/pricing` → 307 → `/pricing`.
+
+## Phase 3 — Database ✅
+
+- `@saas/db` with Prisma 6.19.3, schema at `packages/db/prisma/schema.prisma`.
+- Models: Better Auth tables (`User`, `Session`, `Account`, `Verification` incl. `twoFactorSecret`, `backupCodes`), organizations (`Organization`, `Member`, `Invitation`), Stripe (`Customer`, `Subscription`), notifications (`Notification`, `NotificationPreference`). `@@map` to plural snake_case tables.
+- Client singleton, `seed.ts`, `.env.example`. `prisma generate` works without `.env`.
+- Root `postinstall` runs `pnpm --filter @saas/db run db:generate`.
+
+## Phase 4 — Auth ✅
+
+- `@saas/auth`: Better Auth 1.6.26 config, server helpers (`getSession`, `getCurrentUser`, `requireUser`), client (`authClient` with `inferAdditionalFields`, `twoFactor`, `organizationClient`), cookies re-export.
+- Route handler `/api/auth/[...all]` in the app.
+- `middleware.ts` combining i18n + auth guards: protected prefixes `/dashboard`, `/settings`, `/admin`; auth pages redirect if logged in; locale-aware redirects.
+- Login/signup pages + forms (email+password + GitHub/Google social via `getSocialProviders`), sign-out button, protected dashboard placeholder.
+- **Gotchas (Better Auth 1.6)**:
+  - `emailAndPassword` is **not** a plugin — it's core config (`emailAndPassword.enabled`).
+  - `getSessionCookieFromNextRequest` doesn't exist — re-export `getSessionCookie` from `better-auth/cookies`.
+  - User `role` / `banned` must be declared via `user.additionalFields`.
+- Dashboard page needs `export const dynamic = "force-dynamic"` (auth session makes SSG hang).
+- Login page must wrap the `useSearchParams` user in `<Suspense>`.
+- Build requires `BETTER_AUTH_SECRET` (build fails without it). CI passes inline env vars.
+- Verified: `/dashboard` → 307 `/login?next=/dashboard`, `/es/dashboard` → 307 `/es/login?next=/es/dashboard`, `/api/auth/get-session` → 200 (null session).
+
+## Phase 5 — Billing ✅
+
+- `@saas/billing`: plans (free/pro/business with amounts + `STRIPE_PRICE_*` env ids), lazy Stripe client, checkout/portal/customer helpers, webhook handler (signature verification; `checkout.session.completed`, `customer.subscription.created/updated/deleted`).
+- API routes: `POST /api/billing/checkout`, `POST /api/billing/portal`, `POST /api/stripe/webhook`.
+- Pricing page (EN/ES) with monthly/yearly toggle; billing tab in dashboard with current plan, renewal date, portal button.
+- Translations added: `pricing` and `billing` namespaces in `en.json`/`es.json`.
+- **Gotchas fixed during the phase**:
+  - **Stripe 18.5**: `current_period_start` / `current_period_end` live on the **`SubscriptionItem`**, not the top-level `Subscription` type. Read them from `subscription.items.data[0]`.
+  - **Eager Stripe client broke the build**: constructing `new Stripe()` at module load throws without `STRIPE_SECRET_KEY`. Made the client lazy (`getStripe()`).
+  - **Server actions from client components broke the Turbopack bundle**: a `"use server"` file imported by a client component caused `@saas/auth/server` (uses `next/headers`) to be bundled client-side → build error. Worked around by using API routes + `fetch` instead of server actions from clients.
+  - **Middleware never ran in dev**: with a `src/` directory, Next.js 15 requires the middleware file at **`apps/web/src/middleware.ts`** (root-level `apps/web/middleware.ts` was compiled but never invoked). Verified: root location broken in dev, works in production; `src/` location works everywhere.
+  - **Invalid root page**: `src/app/page.tsx` redirecting to `/en` had no root layout (webpack errors) and conflicted with `as-needed` routing. Removed it — next-intl middleware now serves `/` for the default locale.
+  - **Turbopack dev warnings** about `@prisma/client` being external (pnpm hoisting): added `@prisma/client` to `apps/web` dependencies.
+- Verified: `/pricing`, `/es/pricing` → 200; `/dashboard` anon → 307 `/login`; `/api/billing/checkout` anon → 307; `pnpm typecheck` / `lint` / `build` all green.
+
+## Next
+
+Phase 6 — Email (`@saas/email` with react-email + Resend).

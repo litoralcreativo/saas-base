@@ -98,6 +98,20 @@ Se borra `.git`, por eso el proyecto nuevo es un repo git propio. Por defecto el
 
 `pnpm-lock.yaml` se excluye a propósito: los nombres de paquete cambian (`@saas/web` → `@acme/web`), así el lockfile quedaría stale. El `pnpm install` posterior al scaffold lo regenera completo. Esto hace que el install del proyecto nuevo sea un poco más lento (resolve completa) pero correcto.
 
+### 3.4 ¿Se copian las secciones "template-internal" del README? No.
+
+El README del template mezcla **meta-documentación del template** (cómo clonar/regenerar el template, el TODO de `create-saas-base`) con **documentación del producto** (stack, estructura, deploy, env vars). Las secciones template-internal se marcan en el README con:
+
+```
+<!-- scaffold:strip -->
+... contenido que NO se copia al proyecto nuevo ...
+<!-- scaffold:strip-end -->
+```
+
+Antes del renombrado, `stripScaffoldOnly` elimina cualquier bloque entre esos markers (regex `<!--\s*scaffold:strip\s*-->…<!--\s*scaffold:strip-end\s*-->`, no-greedy, segura si un marker queda abierto). El proyecto clonado recibe un README limpio: solo las secciones de producto, ya renombradas, sin mención a scaffolding.
+
+Actualmente se marcan: la intro del template, `## Scaffolding a new project` (con `### From a fresh GitHub clone` y el TODO npm) y la fila `pnpm scaffold` de la tabla Scripts.
+
 ---
 
 ## 4. El paso de renombrado (dentro de cada archivo)
@@ -126,6 +140,7 @@ Con `--name acme-crm --scope @acme-crm --display "Acme CRM"`:
 | `<span>SaaS Base</span>`                                  | `<span>Acme CRM</span>`                  | `site-header.tsx`, `site-footer.tsx` |
 | `"title": "SaaS Base"`                                    | `"title": "Acme CRM"`                    | `en.json` / `es.json`                |
 | `title: SaaS Base v0.1`                                   | `Acme CRM v0.1`                          | contenido MDX de news/docs           |
+| `## Scaffolding a new project` (README)                   | _(se elimina, §3.4)_                     | `README.md`                          |
 
 ### 4.2 Archivos binarios
 
@@ -328,22 +343,24 @@ La migración queda en el árbol `packages/db/prisma/migrations/` y se copia/ren
 5. **El target no puede ser el template ni estar dentro de él** (§2.3) — crear de todas formas el directorio de base de datos correspondiente (ej. `createdb acme_crm`).
 6. **`generated/`, `dist/`, `out/` se excluyen**: si el template tiene carpetas de build, no se copian (bien) y se regeneran.
 7. **Contenido visible**: apps/web incluye MDX de noticias/docs, iconos, footer con `display`; todo se renombra a tu producto. Revisá el contenido de ejemplo antes de publicar.
+8. **README del clon**: las secciones template-internal se eliminan con markers (§3.4). Si agregás una sección al README que describa el template o el scaffold, envollvela en `<!-- scaffold:strip -->…<!-- scaffold:strip-end -->`, y si es de producto, no menciones scaffolding.
 
 ---
 
 ## 12. Referencia rápida — preguntas frecuentes
 
-| Pregunta                                  | Respuesta                                                                                  |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------ |
-| ¿El clon trae historial git?              | No. Solo el commit inicial (`feat: scaffold <slug> from saas-base`) si no usas `--no-git`. |
-| ¿Qué pasa si el target ya existe?         | Error salvo `--force`, que lo borra y recrea.                                              |
-| ¿Se copia el `.env`?                      | No; solo `.env.example` (renombrado). Lo crea el usuario.                                  |
-| ¿Se copia el lockfile?                    | No; se regenera con el install.                                                            |
-| ¿El client Prisma queda generado?         | Sí, por el `db:generate` explícito (§6.2).                                                 |
-| ¿Puedo re-scaffoldear el propio proyecto? | Sí (§9.2) — el CLI copiado se renombra a tu identidad y puede volver a servir de template. |
-| ¿Cómo agrego una feature real?            | Modo §10: consumir `limits.ts`, paquete nuevo, modelo nuevo, feature flag.                 |
-| ¿Dónde va la marca?                       | `packages/i18n/src/messages`, `site-header/footer`, contenido MDX.                         |
-| ¿El web se llama `@<scope>/web`?          | Sí, todos los paquetes `@<scope>/*`.                                                       |
+| Pregunta                                  | Respuesta                                                                                                  |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| ¿El clon trae historial git?              | No. Solo el commit inicial (`feat: scaffold <slug> from saas-base`) si no usas `--no-git`.                 |
+| ¿Qué pasa si el target ya existe?         | Error salvo `--force`, que lo borra y recrea.                                                              |
+| ¿Se copia el `.env`?                      | No; solo `.env.example` (renombrado). Lo crea el usuario.                                                  |
+| ¿Se copia el lockfile?                    | No; se regenera con el install.                                                                            |
+| ¿El client Prisma queda generado?         | Sí, por el `db:generate` explícito (§6.2).                                                                 |
+| ¿Puedo re-scaffoldear el propio proyecto? | Sí (§9.2) — el CLI copiado se renombra a tu identidad y puede volver a servir de template.                 |
+| ¿Cómo agrego una feature real?            | Modo §10: consumir `limits.ts`, paquete nuevo, modelo nuevo, feature flag.                                 |
+| ¿Dónde va la marca?                       | `packages/i18n/src/messages`, `site-header/footer`, contenido MDX.                                         |
+| ¿El web se llama `@<scope>/web`?          | Sí, todos los paquetes `@<scope>/*`.                                                                       |
+| ¿El README del clon menciona el scaffold? | No — las secciones template-internal se eliminan con markers (§3.4). El clon recibe un README de producto. |
 
 ---
 

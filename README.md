@@ -1,8 +1,11 @@
 # saas-base
 
-A production-ready, reusable **SaaS template** monorepo. Clone it, rename it, ship a new product.
+<!-- scaffold:strip -->
 
-Includes auth, subscriptions/billing, email, AI, news, documentation, notifications, organizations, i18n, dashboard and a scaffolding CLI — each as an isolated workspace package so you only wire in what you need.
+A production-ready, reusable **SaaS template** monorepo. Clone it, rename it, ship a new product.
+<!-- scaffold:strip-end -->
+
+Includes auth, subscriptions/billing, email, AI, news, documentation, notifications, organizations, i18n and a dashboard — each as an isolated workspace package so you only wire in what you need.
 
 ## Stack
 
@@ -41,11 +44,9 @@ packages/
   tsconfig/             shared TypeScript configs
   web/content/          in-repo MDX content (news + docs, localized)
   web/src/config/       feature flags (news, docs, notifications, organizations)
-scripts/
-  scaffold/             CLI to clone & rename the template into a new product
-.github/workflows/      CI (lint, typecheck, build, scaffold-smoke)
-vercel.json             Vercel build config (copied & renamed on scaffold)
-.nvmrc                  Node version pin (22, copied on scaffold)
+.github/workflows/      CI (lint, typecheck, build)
+vercel.json             Vercel build config
+.nvmrc                  Node version pin (22)
 ```
 
 ## Getting started
@@ -63,6 +64,8 @@ The database schema lives in `packages/db/prisma/schema.prisma`. Apply changes w
 ```bash
 pnpm --filter @saas/db run db:migrate --name <migration>
 ```
+
+<!-- scaffold:strip -->
 
 ## Scaffolding a new project
 
@@ -90,11 +93,13 @@ The generated project is fully standalone (fresh git repo, its own `.git`, its o
 
 > **TODO — publish `create-saas-base` on npm**: package this repo as `create-saas-base` (`"bin"`, `"files"`, drop `"private": true`) so users can run `pnpm create saas-base -- --name acme` with no git clone. The CLI already resolves its template root relative to itself, which works from inside an installed package. See `docs/SCAFFOLD.md`.
 
+<!-- scaffold:strip-end -->
+
 ## Deploying on Vercel
 
-This repo and every scaffolded project are pre-configured for Vercel (`vercel.json` + `.nvmrc` are copied and renamed by the scaffold):
+This repo is pre-configured for Vercel (`vercel.json` + `.nvmrc`):
 
-1. Push the new project to a git remote (the scaffolded repo's default branch is `main`).
+1. Push the new project to a git remote (the repo's default branch is `main`).
 2. In Vercel, import the repo — no root directory or build settings needed: `vercel.json` sets `framework: nextjs`, `pnpm install`, and `pnpm turbo run build --filter=<scope>/web`.
 3. Add the environment variables below (minimum for a successful build in bold):
 
@@ -143,7 +148,6 @@ Markdown/MDX lives in `apps/web/content/<locale>/{news,docs}` (English is the fa
 | `pnpm lint`      | ESLint across all packages                |
 | `pnpm typecheck` | TypeScript `--noEmit` across all packages |
 | `pnpm format`    | Prettier write                            |
-| `pnpm scaffold`  | Scaffold a new project from this template |
 
 ## Roadmap & progress
 

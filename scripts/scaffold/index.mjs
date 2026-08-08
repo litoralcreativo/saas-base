@@ -127,6 +127,19 @@ function renameTarget(target, options) {
   }
 }
 
+function stripScaffoldOnly(target) {
+  const start = "<!-- scaffold:strip -->";
+  const re = /<!--\s*scaffold:strip\s*-->[\s\S]*?<!--\s*scaffold:strip-end\s*-->/g;
+  for (const file of collectFiles(target)) {
+    const buffer = readFileSync(file);
+    if (!isText(buffer)) continue;
+    const content = buffer.toString("utf8");
+    if (!content.includes(start)) continue;
+    const stripped = content.replace(re, "").replace(/\n{3,}/g, "\n\n");
+    if (stripped !== content) writeFileSync(file, stripped);
+  }
+}
+
 function run(cmd, cmdArgs, cwd, options = {}) {
   const result = spawnSync(cmd, cmdArgs, {
     cwd,
@@ -239,6 +252,8 @@ async function main() {
     const dest = join(resolvedTarget, relative);
     cpSync(file, dest, { recursive: false });
   }
+
+  stripScaffoldOnly(resolvedTarget);
 
   renameTarget(resolvedTarget, { slug, scope, display, dbName: dbName(slug) });
 

@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
+import { redirect } from "next/navigation";
 import { Link } from "@saas/i18n/navigation";
+import { requireUser } from "@saas/auth/server";
 import { OrganizationSwitcher } from "@/components/teams/organization-switcher";
 import { isFeatureEnabled } from "@/config/features";
 
@@ -9,6 +11,11 @@ type Props = {
 
 export default async function DashboardLayout({ children }: Props) {
   const t = await getTranslations("navigation");
+  const session = await requireUser();
+
+  if (!session.user.onboardingCompleted) {
+    redirect("/onboarding");
+  }
 
   const tabs = [
     { href: "/dashboard", label: t("dashboard") },
@@ -19,6 +26,7 @@ export default async function DashboardLayout({ children }: Props) {
       label: t("notifications"),
     },
     isFeatureEnabled("organizations") && { href: "/dashboard/teams", label: t("teams") },
+    { href: "/dashboard/settings", label: t("settings") },
   ].filter(Boolean) as Array<{ href: string; label: string }>;
 
   return (

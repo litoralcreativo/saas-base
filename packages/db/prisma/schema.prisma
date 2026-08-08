@@ -22,6 +22,7 @@ model User {
   phoneNumber           String?
   role                  String    @default("user")
   banned                Boolean   @default(false)
+  onboardingCompleted   Boolean   @default(false)
   twoFactorEnabled      Boolean   @default(false)
   twoFactorAuthenticated Boolean  @default(false)
   twoFactorSecret       String?
@@ -36,6 +37,7 @@ model User {
   invitationsSent           Invitation[]     @relation("InvitationsSent")
   notifications             Notification[]
   notificationPreferences   NotificationPreference[]
+  usageMeters               UsageMeter[]
   customer                  Customer?
   subscriptions             Subscription[]
 
@@ -43,15 +45,16 @@ model User {
 }
 
 model Session {
-  id        String   @id
-  expiresAt DateTime
-  token     String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  ipAddress String?
-  userAgent String?
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                   String   @id
+  expiresAt            DateTime
+  token                String   @unique
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  ipAddress            String?
+  userAgent            String?
+  userId               String
+  activeOrganizationId String?
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("sessions")
 }
@@ -195,4 +198,21 @@ model NotificationPreference {
 
   @@unique([userId, type])
   @@map("notification_preferences")
+}
+
+// ---------- Usage and limits ----------
+
+model UsageMeter {
+  id        String   @id
+  userId    String
+  key       String
+  period    String   // YYYY-MM for periodic usage, "wallet" for top-up credits
+  amount    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key, period])
+  @@index([userId, key])
+  @@map("usage_meters")
 }

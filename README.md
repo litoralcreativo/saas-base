@@ -42,7 +42,7 @@ packages/
   web/content/          in-repo MDX content (news + docs, localized)
   web/src/config/       feature flags (news, docs, notifications, organizations)
 scripts/
-  scaffold/             CLI to clone & rename the template (planned)
+  scaffold/             CLI to clone & rename the template into a new product
 .github/workflows/      CI (lint, typecheck, build)
 ```
 
@@ -61,6 +61,17 @@ The database schema lives in `packages/db/prisma/schema.prisma`. Apply changes w
 ```bash
 pnpm --filter @saas/db run db:migrate --name <migration>
 ```
+
+## Scaffolding a new project
+
+`pnpm scaffold` copies this template into a new project, renaming the package scope, project name, database name and the "SaaS Base" brand along the way:
+
+```bash
+pnpm scaffold                      # interactive prompts (name, scope, display name, target)
+pnpm scaffold --yes --name acme    # non-interactive, everything else defaults
+```
+
+It installs dependencies, generates the Prisma client, and creates a fresh git commit in the target directory (default: `../<name>`). See `--help` for all flags (`--scope`, `--display`, `--target`, `--force`, `--no-install`, `--no-git`).
 
 ## Environment variables
 

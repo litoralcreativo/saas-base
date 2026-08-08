@@ -4,8 +4,7 @@ import { getSessionCookie } from "@saas/auth/cookies";
 import { routing } from "@saas/i18n/routing";
 import i18nMiddleware from "@saas/i18n/middleware";
 
-const protectedPrefixes = ["/dashboard", "/settings", "/admin"];
-const authPrefixes = ["/login", "/signup"];
+const protectedPrefixes = ["/dashboard", "/onboarding", "/settings", "/admin"];
 
 function stripLocale(pathname: string): string {
   for (const locale of routing.locales) {
@@ -29,18 +28,11 @@ export default async function middleware(request: NextRequest) {
   const isProtected = protectedPrefixes.some(
     (prefix) => stripped === prefix || stripped.startsWith(`${prefix}/`),
   );
-  const isAuthPage = authPrefixes.some(
-    (prefix) => stripped === prefix || stripped.startsWith(`${prefix}/`),
-  );
 
   if (isProtected && !hasSession) {
     const url = new URL(`${localePath}/login`, request.url);
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
-  }
-
-  if (isAuthPage && hasSession) {
-    return NextResponse.redirect(new URL(`${localePath}/dashboard`, request.url));
   }
 
   return i18nMiddleware(request);

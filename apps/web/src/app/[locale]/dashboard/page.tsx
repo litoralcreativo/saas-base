@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireUser } from "@saas/auth/server";
 import { Badge } from "@saas/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@saas/ui/card";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { UsageDemo } from "@/components/usage/usage-demo";
+import { requireFeature } from "@/config/features";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -16,6 +17,7 @@ export default async function DashboardPage({ params }: Props) {
 
   const session = await requireUser();
   const t = await getTranslations("dashboard");
+  requireFeature("usage");
 
   return (
     <div className="grid gap-6">
@@ -32,14 +34,7 @@ export default async function DashboardPage({ params }: Props) {
         </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Coming soon</CardTitle>
-        </CardHeader>
-        <CardContent className="text-muted-foreground text-sm">
-          This dashboard is a placeholder — billing, teams and more will live here.
-        </CardContent>
-      </Card>
+      <UsageDemo />
     </div>
   );
 }

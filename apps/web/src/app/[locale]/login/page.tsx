@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@saas/i18n/navigation";
+import { Link, redirect } from "@saas/i18n/navigation";
+import { getSession } from "@saas/auth/server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@saas/ui/card";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { getSocialProviders } from "@/lib/auth-providers";
+
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -21,6 +24,14 @@ export default async function SignInPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("auth");
   const socialProviders = getSocialProviders();
+
+  const session = await getSession();
+  if (session?.user) {
+    redirect({
+      href: session.user.onboardingCompleted ? "/dashboard" : "/onboarding",
+      locale,
+    });
+  }
 
   return (
     <div className="flex min-h-dvh items-center justify-center px-4 py-12">

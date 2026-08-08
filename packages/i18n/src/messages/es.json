@@ -117,6 +117,19 @@
     "checkoutSuccess": "Pago exitoso. ¡Bienvenido!",
     "checkoutCancelled": "Checkout cancelado. No se realizaron cargos."
   },
+  "usage": {
+    "title": "Uso y límites",
+    "subtitle": "Cuánto has usado de tu plan este mes, más los créditos recargados.",
+    "periodUsed": "Usado este período",
+    "wallet": "Créditos recargados",
+    "remaining": "Restante",
+    "unlimited": "Ilimitado",
+    "notAvailable": "No disponible en tu plan",
+    "upgrade": "Mejorar plan",
+    "consume": "Consumir +1",
+    "topUp": "Recargar +100",
+    "limitExceeded": "Límite de uso alcanzado. Mejora tu plan o agrega créditos."
+  },
   "dashboard": {
     "title": "Panel",
     "welcome": "¡Hola de nuevo, {name}!"
@@ -194,6 +207,46 @@
     "error": "Algo salió mal. Inténtalo de nuevo.",
     "noInvitations": "No hay invitaciones pendientes.",
     "back": "Volver a equipos"
+  },
+  "onboarding": {
+    "title": "Bienvenido",
+    "subtitle": "Unos pasos rápidos para configurar tu cuenta.",
+    "stepProfile": "Perfil",
+    "stepTeam": "Equipo",
+    "name": "Nombre completo",
+    "email": "Email",
+    "image": "URL del avatar",
+    "imageHint": "Opcional. Una URL pública de imagen (p. ej. Gravatar).",
+    "organizationName": "Nombre del equipo",
+    "organizationNameHint": "Opcional. Crea tu primer equipo ahora o más tarde desde el panel.",
+    "skipTeam": "Omitir por ahora",
+    "createTeam": "Crear equipo",
+    "back": "Volver",
+    "finish": "Empezar",
+    "saving": "Configurando...",
+    "error": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Gestiona tu perfil y seguridad.",
+    "profile": "Perfil",
+    "profileDescription": "Tus datos personales utilizados en toda la aplicación.",
+    "name": "Nombre completo",
+    "email": "Email",
+    "image": "URL del avatar",
+    "imageHint": "Opcional. Una URL pública de imagen (p. ej. Gravatar).",
+    "saveProfile": "Guardar perfil",
+    "profileSaved": "Perfil actualizado.",
+    "profileError": "No se pudo guardar tu perfil. Inténtalo de nuevo.",
+    "password": "Contraseña",
+    "passwordDescription": "Actualiza la contraseña de tu cuenta.",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar nueva contraseña",
+    "changePassword": "Cambiar contraseña",
+    "passwordChanged": "Contraseña actualizada.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "passwordError": "No se pudo cambiar la contraseña. Verifica tu contraseña actual e inténtalo de nuevo."
   },
   "auth": {
     "loginTitle": "Inicia sesión en tu cuenta",

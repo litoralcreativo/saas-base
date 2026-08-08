@@ -41,6 +41,7 @@ export const auth = betterAuth({
   },
   emailVerification: {
     sendOnSignUp: process.env.AUTH_REQUIRE_EMAIL_VERIFICATION === "true",
+    requireEmailVerification: process.env.AUTH_REQUIRE_EMAIL_VERIFICATION === "true",
     sendVerificationEmail: async ({ user, url }) => {
       await sendVerificationEmail({ to: user.email, name: user.name, url });
     },
@@ -61,6 +62,12 @@ export const auth = betterAuth({
     additionalFields: {
       role: { type: "string", required: false, defaultValue: "user", input: false },
       banned: { type: "boolean", required: false, defaultValue: false, input: false },
+      onboardingCompleted: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
     },
   },
   socialProviders: enabledSocialProviders,

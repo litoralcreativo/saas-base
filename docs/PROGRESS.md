@@ -154,3 +154,59 @@ Detailed per-phase record of what was built, decisions taken, and gotchas found.
 ## Next
 
 Phase 11 — Dashboard & product features.
+
+## Phase 11a — Usage limits infrastructure ✅
+
+- **Design (user decisions)**: limits are generic `Record<string, number>` keys in `plans.ts` (`-1` unlimited, `0` not available, `>0` cap). Three natures share one primitive: **stock** (count real entities, freed on delete), **periodic** (usage resets each calendar month) and **wallet** (top-up credits that never reset). Wallet is consumed **before** the periodic allowance.
+- New Prisma model `UsageMeter` (`@@unique([userId, key, period])`, `period` = `"YYYY-MM"` or the `"wallet"` sentinel) — no explicit reset job needed: lookups target the current month's row; old rows stay as history.
+- **Repo now has a `prisma/migrations/` history**: the local dev DB was empty and had no migrations (was `db push`-only), so the full schema was captured in one initial `20260808133617_init` migration that includes `usage_meters`.
+- `@saas/billing/limits.ts` (exported as `@saas/billing/limits`): `getUsage`, `consumeUsage` (interactive transaction, wallet-first, throws `LimitExceededError` with the usage summary), `addCredits` (wallet top-up), `assertStockLimit(userId, key, count)`, `getUsageForKeys`, `getCurrentPeriod`, `isUnlimited`, `WALLET_PERIOD`.
+- API routes (`requireUser`): `GET /api/usage?keys=` (defaults to all plan limit keys), `POST /api/usage/consume` → 402 `{ error: "limit_exceeded", usage }` on exceed, `POST /api/usage/top-up` (demo; production would gate behind a credit-pack checkout/webhook).
+- Feature flag `usage` in `features.ts` (default on). i18n `usage` namespace (EN/ES). Dashboard replaced the "Coming soon" placeholder with a `UsageDemo` card: `UsageMeter` (progress, wallet badge, upgrade hint) + live "Consume +1" / "Top-up +100" buttons proving wallet-first mechanics.
+- **Gotchas**:
+  - `remaining` must be JSON-safe: unlimited is `-1` (matching `limit` semantics), not `Infinity` (serializes to `null`).
+  - `consumeUsage` must handle unlimited plans **before** the `remaining < amount` check (`-1 < amount` is always true).
+  - The eslint config has no `react-hooks` plugin — don't emit `eslint-disable` comments for `exhaustive-deps` (rule not found errors).
+  - Running billing helpers outside Next fails when importing the barrel (`@saas/notifications` pulls `server-only`); import `@saas/billing/limits` directly for standalone scripts.
+- Verified: `pnpm typecheck` / `lint` / `build` green (all 11 workspaces); functional smoke against local Postgres passed — free plan blocks consumption, wallet top-up consumed first, pro periodic allowance exhausts and blocks, stock assertion blocks at 5/5, business is unlimited (still records usage for reporting).
+
+## Next after Phase 11a
+
+- **Usage integration (not done)**: wire real features to the helpers (e.g. `POST /api/chat` consumes `aiCredits`; team invites enforce `seats` via `assertStockLimit`).
+
+## Phase 11b — Onboarding & settings ✅
+
+- `User.onboardingCompleted` boolean (`default(false)`), added to Prisma and to Better Auth's `additionalFields` with `input: false` so it can only be set server-side. Migration `20260808134729_add_user_onboarding_completed`.
+- New `/onboarding` page (`requireUser`) with an `OnboardingWizard` (two steps: profile → optional team). `POST /api/onboarding/complete` sets the flag and optionally creates the first organization via `@saas/organizations`.
+- Guard in the dashboard layout: if the user hasn't completed onboarding, `redirect("/onboarding")` before rendering any dashboard page.
+- `/dashboard/settings` page with `ProfileForm` (name + email via `updateUser`) and `ChangePasswordForm` (`changePassword`, `revokeOtherSessions: true`). Endpoints `POST /api/settings/profile` and `POST /api/settings/password` (both `requireUser`). New "Settings" tab in the dashboard nav.
+- `@saas/db` added as a direct dependency of `@saas/web` (pnpm strict hoisting).
+- **Bugs fixed along the way**:
+  1. **Infinite login ↔ dashboard loop**: the middleware redirected authenticated users off `/login`/`/signup` based on a cookie without validating the session, and also redirected unauthenticated users from the dashboard — two redirects feeding each other. Fix: middleware only guards protected routes; `/login` and `/signup` validate the session server-side and `redirect({ href, locale })` (next-intl v4 object form) to `/dashboard` or `/onboarding`.
+  2. **`createOrganization` crashed**: `Session.activeOrganizationId` was missing from the Prisma schema. Migration `20260808141130_add_session_active_organization`.
+  3. **`activeOrganizationId is not a valid query param for model 'member'`**: the schema kept the implicit M:N relation `User.organizations` ↔ `Organization.users @relation("OrganizationUsers")` (table `_OrganizationToUser`) alongside the explicit `Member` model. Better Auth's `listOrganizations` followed the implicit relation and sent an invalid query to `member`. Fix: removed the implicit relation entirely (schema comment + migration `20260808143223_drop_implicit_organization_users_relation`); `Member` is now the only membership path.
+  4. **Email verification mismatch**: `emailVerification.requireEmailVerification` is now explicitly set and aligned with `AUTH_REQUIRE_EMAIL_VERIFICATION` env.
+  5. `GET /api/organizations` wrapped in try/catch (500 → clear error).
+- Verified: `pnpm typecheck` / `lint` / `build` green (all 11 workspaces). E2E flow against local Postgres: signup → sign in → `/onboarding` → complete (with org) → dashboard 200, settings 200, `/api/organizations` 200, `/dashboard/teams` 200.
+
+## Phase 12 — Scaffolding CLI ✅
+
+- `pnpm scaffold` now works end to end: `scripts/scaffold/index.mjs` (zero dependencies, Node ≥ 20 built-ins only).
+- **What it does**: copies the template into a new target directory (default `../<name>`, sibling of the template), excluding `.git`, `node_modules`, `.next`, `.turbo`, `dist`, `out`, `coverage`, `build`, `generated`, lockfile, and `.env*` (keeps `.env.example`). Then it renames identifiers across all text files:
+  - `@saas/` → `<scope>/` (e.g. `@acme/`)
+  - `saas-base` → `<slug>`
+  - `saas_base` → `<snake_slug>` (used in the `DATABASE_URL` in `.env.example`)
+  - `SaaS Base` → `<display_name>` (site header/footer, i18n messages, MDX content)
+  - Binary detection skips non-text files (null-byte check).
+- **Flags**: `--name <slug>`, `--scope <scope>`, `--display <name>`, `--target <dir>`, `--yes` (non-interactive, defaults for anything not given), `--force` (overwrite existing target), `--no-install`, `--no-git`. Interactive prompts when stdin is a TTY.
+- After copying/renaming it runs `pnpm install`, then `pnpm --filter <scope>/db run db:generate` (explicit — pnpm's hardlinked virtual store can clobber the generated client if generate only runs via `postinstall`), then `git init` + `git add -A` + a root commit.
+- **Gotchas**:
+  - `readline.question` hangs when stdin is not a TTY (EOF before the first answer): only prompt when `process.stdin.isTTY`, otherwise fall back to defaults/`--yes`.
+  - `spawnSync(..., { shell: true })` on Windows mangles args with spaces (e.g. the git commit message) — use a dedicated `runGit` with `shell: false` for real executables, and reserve the shell path for `pnpm` (a `.cmd`).
+  - The lockfile must be excluded from the copy: workspace package renames would leave it stale; it is regenerated by the post-scaffold `pnpm install`.
+- **Identifier split fix (root cause found via scaffold validation)**: `apps/web` imported the `Notification` type from `@prisma/client` directly, but in a freshly scaffolded project pnpm resolved `@prisma/client` to **two** peer variants (web's copy with a `typescript` peer vs. `@saas/db`'s copy), and `prisma generate` only wrote the client into the db copy — so web's typecheck failed with "no exported member 'Notification'". The template repo worked by luck (a single shared copy). Fix: `apps/web` now imports the type from `@saas/db` (which re-exports `@prisma/client`), and the `@prisma/client` direct dependency was removed from `apps/web`.
+- Verified: scaffolded a clean project (`--yes`, install + git), then `pnpm typecheck` (11/11), `pnpm lint` (11/11) and `pnpm build` all green in the clone; no leftover `@saas/` / `saas-base` / `saas_base` / `SaaS Base` identifiers remain.
+
+## Next
+
+Phase 13 — Deploy & release: Vercel config, CI polish, docs, first tagged release. (Plus the optional usage-limit integration from Phase 11a.)

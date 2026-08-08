@@ -6,15 +6,20 @@ export const runtime = "nodejs";
 
 export async function GET() {
   const session = await requireUser();
-  const [organizations, invitations] = await Promise.all([
-    listOrganizations(),
-    listUserInvitations(),
-  ]);
-  return NextResponse.json({
-    organizations,
-    invitations,
-    activeOrganizationId: session.session.activeOrganizationId ?? null,
-  });
+  try {
+    const [organizations, invitations] = await Promise.all([
+      listOrganizations(),
+      listUserInvitations(),
+    ]);
+    return NextResponse.json({
+      organizations,
+      invitations,
+      activeOrganizationId: session.session.activeOrganizationId ?? null,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not list organizations.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }
 
 export async function POST(request: Request) {

@@ -16,10 +16,10 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 | 8   | **Content foundation** — MDX news + optional public docs (in-repo, localized with EN fallback, feature-flagged via `apps/web/src/config/features.ts`)                            | ✅     |
 | 9   | **Notifications** — notification model + in-app polling + email digests via preferences                                                                                          | ✅     |
 | 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ✅     |
-| 11  | **Dashboard & product features** — usage limits by plan, onboarding, settings pages                                                                                              | ⏳     |
-| 12  | **Scaffolding CLI** — `pnpm scaffold` to clone/rename the template into a new product                                                                                            | ⏳     |
+| 11  | **Dashboard & product features** — usage limits by plan (infrastructure done), onboarding, settings pages                                                                        | ✅     |
+| 12  | **Scaffolding CLI** — `pnpm scaffold` to clone/rename the template into a new product                                                                                            | ✅     |
 | 13  | **Deploy & release** — Vercel config, CI polish, docs, first tagged release                                                                                                      | ⏳     |
 
 ## Current focus
 
-**Phase 11 — Dashboard & product features.** Usage limits by plan, onboarding and settings pages built on top of the completed auth, billing, notifications and organization foundations.
+**Phase 13 — Deploy & release.** Phases 1–12 are done. The template scaffolds (`pnpm scaffold`), typechecks, lints and builds in both the source repo and a freshly scaffolded project.

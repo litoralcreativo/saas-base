@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@saas/i18n";
 import { CheckCheck } from "lucide-react";
-import type { Notification } from "@prisma/client";
+import type { Notification } from "@saas/db";
 import { Button } from "@saas/ui/button";
 import { Card, CardContent } from "@saas/ui/card";
 

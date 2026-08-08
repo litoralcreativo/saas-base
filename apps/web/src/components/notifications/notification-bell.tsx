@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@saas/i18n";
 import { Bell } from "lucide-react";
-import type { Notification } from "@prisma/client";
+import type { Notification } from "@saas/db";
 import { Button } from "@saas/ui/button";
 import { Badge } from "@saas/ui/badge";
 import { ScrollArea } from "@saas/ui/scroll-area";

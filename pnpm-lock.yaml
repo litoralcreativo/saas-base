@@ -47,9 +47,6 @@ importers:
       "@ai-sdk/react":
         specifier: ^4.0.59
         version: 4.0.59(react@19.1.2)(zod@4.4.3)
-      "@prisma/client":
-        specifier: 6.19.3
-        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
       "@saas/ai":
         specifier: workspace:*
         version: link:../../packages/ai
@@ -59,6 +56,9 @@ importers:
       "@saas/billing":
         specifier: workspace:*
         version: link:../../packages/billing
+      "@saas/db":
+        specifier: workspace:*
+        version: link:../../packages/db
       "@saas/email":
         specifier: workspace:*
         version: link:../../packages/email

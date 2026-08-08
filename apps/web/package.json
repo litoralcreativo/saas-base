@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.59",
-    "@prisma/client": "6.19.3",
     "@saas/ai": "workspace:*",
     "@saas/auth": "workspace:*",
     "@saas/billing": "workspace:*",
+    "@saas/db": "workspace:*",
     "@saas/email": "workspace:*",
     "@saas/i18n": "workspace:*",
     "@saas/notifications": "workspace:*",

@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./plans": "./src/plans.ts",
+    "./limits": "./src/limits.ts",
     "./stripe": "./src/stripe.ts",
     "./server": "./src/server.ts",
     "./webhooks": "./src/webhooks.ts"

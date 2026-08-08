@@ -117,6 +117,19 @@
     "checkoutSuccess": "Payment successful. Welcome aboard!",
     "checkoutCancelled": "Checkout cancelled. No charges were made."
   },
+  "usage": {
+    "title": "Usage & limits",
+    "subtitle": "How much of your plan you have used this month, plus any top-up credits.",
+    "periodUsed": "Used this period",
+    "wallet": "Top-up credits",
+    "remaining": "Remaining",
+    "unlimited": "Unlimited",
+    "notAvailable": "Not available on your plan",
+    "upgrade": "Upgrade",
+    "consume": "Consume +1",
+    "topUp": "Top-up +100",
+    "limitExceeded": "Usage limit reached. Upgrade your plan or add credits."
+  },
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Welcome back, {name}!"
@@ -194,6 +207,46 @@
     "error": "Something went wrong. Please try again.",
     "noInvitations": "No pending invitations.",
     "back": "Back to teams"
+  },
+  "onboarding": {
+    "title": "Welcome aboard",
+    "subtitle": "A few quick steps to set up your account.",
+    "stepProfile": "Profile",
+    "stepTeam": "Team",
+    "name": "Full name",
+    "email": "Email",
+    "image": "Avatar URL",
+    "imageHint": "Optional. A public image URL (e.g. Gravatar).",
+    "organizationName": "Team name",
+    "organizationNameHint": "Optional. Create your first team now or later from the dashboard.",
+    "skipTeam": "Skip for now",
+    "createTeam": "Create team",
+    "back": "Back",
+    "finish": "Get started",
+    "saving": "Setting up...",
+    "error": "Something went wrong. Please try again."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile and security.",
+    "profile": "Profile",
+    "profileDescription": "Your personal details used across the app.",
+    "name": "Full name",
+    "email": "Email",
+    "image": "Avatar URL",
+    "imageHint": "Optional. A public image URL (e.g. Gravatar).",
+    "saveProfile": "Save profile",
+    "profileSaved": "Profile updated.",
+    "profileError": "Could not save your profile. Please try again.",
+    "password": "Password",
+    "passwordDescription": "Update the password for your account.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password updated.",
+    "passwordMismatch": "Passwords do not match.",
+    "passwordError": "Could not change your password. Check your current password and try again."
   },
   "auth": {
     "loginTitle": "Sign in to your account",

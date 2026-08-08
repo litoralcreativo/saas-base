@@ -73,6 +73,21 @@ pnpm scaffold --yes --name acme    # non-interactive, everything else defaults
 
 It installs dependencies, generates the Prisma client, and creates a fresh git commit in the target directory (default: `../<name>`). See `--help` for all flags (`--scope`, `--display`, `--target`, `--force`, `--no-install`, `--no-git`).
 
+### From a fresh GitHub clone
+
+To start a new product from this repo you only need the source once — the CLI is zero-dependency, so **no `pnpm install` is needed in the template** (it runs only inside the new project):
+
+```bash
+git clone --depth 1 https://github.com/litoralcreativo/saas-base.git   # shallow: no history
+cd saas-base
+pnpm scaffold --yes --name acme                                         # defaults for scope/display/target
+cd .. && rm -rf saas-base                                               # the clone is disposable
+```
+
+The generated project is fully standalone (fresh git repo, its own `.git`, its own lockfile). The clone can be deleted once done.
+
+> **TODO — publish `create-saas-base` on npm**: package this repo as `create-saas-base` (`"bin"`, `"files"`, drop `"private": true`) so users can run `pnpm create saas-base -- --name acme` with no git clone. The CLI already resolves its template root relative to itself, which works from inside an installed package. See `docs/SCAFFOLD.md`.
+
 ## Environment variables
 
 See [`apps/web/.env.example`](apps/web/.env.example) for the full list and comments. Minimum set to run locally:

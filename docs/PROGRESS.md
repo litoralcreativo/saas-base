@@ -210,3 +210,12 @@ Phase 11 — Dashboard & product features.
 ## Next
 
 Phase 13 — Deploy & release: Vercel config, CI polish, docs, first tagged release. (Plus the optional usage-limit integration from Phase 11a.)
+
+## Phase 13 — Deploy & release 🔨 (in progress)
+
+- **Default branch is `main`**: the template repo was renamed `master` → `main` (GitHub default branch updated, remote `master` deleted). The scaffold now runs `git init -b main` so every scaffolded project also starts on `main`.
+- **`vercel.json`** (root, copied & renamed by the scaffold): `framework: nextjs`, `installCommand: pnpm install`, `buildCommand: pnpm turbo run build --filter=<scope>/web`, `outputDirectory: apps/web/.next`. This lets users deploy with zero dashboard config — Vercel imports the repo and builds.
+- **`.nvmrc`** (root, copied by the scaffold): pins Node 22 (same as CI).
+- **CI polish** (`.github/workflows/ci.yml`): push trigger now fires on `main` (it was `master`-era config); added a `scaffold-smoke` job that scaffolds a throwaway `smoke-test` project via the full CLI flow (`--yes`, i.e. `pnpm install` + `db:generate` + `git init -b main`, with `HUSKY=0`), then runs typecheck + build — proving the template + CLI produce a deployable project end to end.
+- **Docs**: README gained a "Deploying on Vercel" section (env var table with the three build-critical vars, `db:migrate deploy` step); `docs/SCAFFOLD.md` §6.3 updated to show the `main` root commit.
+- TODO (separate iteration): publish `create-saas-base` on npm (tracked as a README TODO).

@@ -252,7 +252,7 @@ async function main() {
   }
 
   if (flags.git) {
-    runGit(["init"], resolvedTarget);
+    runGit(["init", "-b", "main"], resolvedTarget);
     runGit(["add", "-A"], resolvedTarget);
     runGit(["commit", "-m", `feat: scaffold ${slug} from saas-base`], resolvedTarget);
   }

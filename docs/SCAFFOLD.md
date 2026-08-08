@@ -196,10 +196,10 @@ pnpm --filter @acme-crm/db run db:generate
 
 ### 6.3 `git init` (por defecto)
 
-Inicializa repo git en el target. Luego `git add -A` y un commit inicial:
+Inicializa repo git en el target con rama `main` (`git init -b main`). Luego `git add -A` y un commit inicial:
 
 ```
-[master (root-commit) <hash>] feat: scaffold acme-crm from saas-base
+[main (root-commit) <hash>] feat: scaffold acme-crm from saas-base
 ```
 
 Con `--no-git` se omite todo el bloque git.

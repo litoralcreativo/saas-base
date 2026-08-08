@@ -59,3 +59,40 @@ jobs:
           BETTER_AUTH_SECRET: "ci-secret-for-build-only"
           NEXT_PUBLIC_APP_URL: "http://localhost:3000"
           DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/saas_base?schema=public"
+
+  scaffold-smoke:
+    name: Scaffold & Build New Project
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configure git identity (for scaffold's root commit)
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+
+      - name: "Scaffold smoke project (full CLI flow: install + prisma generate + git init -b main)"
+        run: node scripts/scaffold/index.mjs --yes --name smoke-test --target ../smoke-test
+        env:
+          HUSKY: "0"
+
+      - name: Typecheck
+        working-directory: ../smoke-test
+        run: pnpm typecheck
+
+      - name: Build
+        working-directory: ../smoke-test
+        run: pnpm build
+        env:
+          BETTER_AUTH_SECRET: "ci-secret-for-build-only"
+          NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/smoke_test?schema=public"

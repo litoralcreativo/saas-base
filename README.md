@@ -43,7 +43,9 @@ packages/
   web/src/config/       feature flags (news, docs, notifications, organizations)
 scripts/
   scaffold/             CLI to clone & rename the template into a new product
-.github/workflows/      CI (lint, typecheck, build)
+.github/workflows/      CI (lint, typecheck, build, scaffold-smoke)
+vercel.json             Vercel build config (copied & renamed on scaffold)
+.nvmrc                  Node version pin (22, copied on scaffold)
 ```
 
 ## Getting started
@@ -87,6 +89,34 @@ cd .. && rm -rf saas-base                                               # the cl
 The generated project is fully standalone (fresh git repo, its own `.git`, its own lockfile). The clone can be deleted once done.
 
 > **TODO — publish `create-saas-base` on npm**: package this repo as `create-saas-base` (`"bin"`, `"files"`, drop `"private": true`) so users can run `pnpm create saas-base -- --name acme` with no git clone. The CLI already resolves its template root relative to itself, which works from inside an installed package. See `docs/SCAFFOLD.md`.
+
+## Deploying on Vercel
+
+This repo and every scaffolded project are pre-configured for Vercel (`vercel.json` + `.nvmrc` are copied and renamed by the scaffold):
+
+1. Push the new project to a git remote (the scaffolded repo's default branch is `main`).
+2. In Vercel, import the repo — no root directory or build settings needed: `vercel.json` sets `framework: nextjs`, `pnpm install`, and `pnpm turbo run build --filter=<scope>/web`.
+3. Add the environment variables below (minimum for a successful build in bold):
+
+| Variable                                                                                                | Required | Notes                                                    |
+| ------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------- |
+| **`NEXT_PUBLIC_APP_URL`**                                                                               | **yes**  | Production URL (`https://...vercel.app` or your domain). |
+| **`BETTER_AUTH_SECRET`**                                                                                | **yes**  | `openssl rand -base64 32` — build fails without it.      |
+| **`DATABASE_URL`**                                                                                      | **yes**  | Postgres connection string.                              |
+| `AUTH_REQUIRE_EMAIL_VERIFICATION`                                                                       | no       | `"true"` to require email verification.                  |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` / `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`               | no       | Social OAuth providers.                                  |
+| `RESEND_API_KEY` / `EMAIL_FROM`                                                                         | no       | Only needed when sending emails.                         |
+| `CRON_SECRET`                                                                                           | no       | Guards `/api/cron/*` (add crons in Vercel UI).           |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` / `STRIPE_PRICE_*` | no       | Stripe plans.                                            |
+| `AI_PROVIDER` / `AI_API_KEY` / `AI_MODEL` / `AI_BASE_URL`                                               | no       | AI chat provider.                                        |
+
+4. Run migrations against your production database:
+
+```bash
+pnpm --filter <scope>/db run db:migrate deploy
+```
+
+5. Deploy. Optional: connect a domain and enable Vercel Cron for the scheduled jobs.
 
 ## Environment variables
 

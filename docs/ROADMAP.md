@@ -18,8 +18,8 @@ Legend: ✅ done · 🔨 in progress · ⏳ pending
 | 10  | **Organizations** — multi-tenancy on the Better Auth org model, team management UI                                                                                               | ✅     |
 | 11  | **Dashboard & product features** — usage limits by plan (infrastructure done), onboarding, settings pages                                                                        | ✅     |
 | 12  | **Scaffolding CLI** — `pnpm scaffold` to clone/rename the template into a new product                                                                                            | ✅     |
-| 13  | **Deploy & release** — Vercel config, CI polish, docs, first tagged release                                                                                                      | ⏳     |
+| 13  | **Deploy & release** — Vercel config, CI polish, docs, first tagged release                                                                                                      | 🔨     |
 
 ## Current focus
 
-**Phase 13 — Deploy & release.** Phases 1–12 are done. The template scaffolds (`pnpm scaffold`), typechecks, lints and builds in both the source repo and a freshly scaffolded project.
+**Phase 13 — Deploy & release.** Phases 1–12 are done. The template scaffolds (`pnpm scaffold`), typechecks, lints and builds in both the source repo and a freshly scaffolded project. Phase 13 in progress: default branch moved to `main` (template + scaffold), `vercel.json` + `.nvmrc` for zero-config Vercel deploys, CI scaffold-smoke job, deploy docs. Remaining: first tagged release, and the optional `create-saas-base` npm publish (README TODO).
